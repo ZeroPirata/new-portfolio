@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"strings"
+	"time"
 
 	"portfolio/models"
 )
@@ -57,7 +58,14 @@ func main() {
 
 	addr := listenAddr()
 	log.Printf("listening on http://localhost%s", addr)
-	log.Fatal(http.ListenAndServe(addr, mux))
+	srv := &http.Server{
+		Addr:         addr,
+		Handler:      securityHeaders(mux),
+		ReadTimeout:  5 * time.Second,
+		WriteTimeout: 10 * time.Second,
+		IdleTimeout:  60 * time.Second,
+	}
+	log.Fatal(srv.ListenAndServe())
 }
 
 func (s *server) handleEN(w http.ResponseWriter, r *http.Request) {
@@ -78,6 +86,21 @@ func (s *server) render(w http.ResponseWriter, data models.PageData) {
 		log.Printf("template error: %v", err)
 		http.Error(w, "internal error", http.StatusInternalServerError)
 	}
+}
+
+func securityHeaders(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("X-Frame-Options", "DENY")
+		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		w.Header().Set("Content-Security-Policy",
+			"default-src 'self'; "+
+				"style-src 'self' https://fonts.googleapis.com; "+
+				"font-src https://fonts.gstatic.com; "+
+				"img-src 'self' https://media.licdn.com; "+
+				"script-src 'self'")
+		next.ServeHTTP(w, r)
+	})
 }
 
 func templateFuncs() template.FuncMap {
