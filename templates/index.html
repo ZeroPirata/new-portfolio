@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="{{.Lang}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{.FullName}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ─── NAV ──────────────────────────────────────────────────────────── -->
+  <nav class="nav">
+    <a class="nav-logo" href="/">gsbn</a>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a class="lang-toggle" href="{{safeURL .OtherLangURL}}">{{.OtherLangLabel}}</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────────────────────── -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-main">
+        <h1 class="hero-name">{{.FullName}}</h1>
+        <p class="hero-label mono">Backend Software Engineer</p>
+        <p class="hero-about">{{.About}}</p>
+        <div class="hero-contact mono">
+          <a href="mailto:{{.Email}}">{{.Email}}</a>
+          <span class="sep">·</span>
+          <span>{{.Phone}}</span>
+        </div>
+        <div class="hero-socials">
+          <a class="btn-link" href="{{safeURL .LinkedIn}}" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn-link" href="{{safeURL .GitHub}}" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="{{safeURL .ProfileImage}}" alt="{{.FullName}}" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── EXPERIENCE ───────────────────────────────────────────────────── -->
+  <section class="section" id="experience">
+    <h2 class="section-title">Experience</h2>
+
+    <p class="section-empty-msg" id="exp-empty">No experience matches this filter.</p>
+    <div class="timeline">
+      {{range .Experiences}}
+      <article class="timeline-item" data-tags="{{tagStr .TechStack}}">
+        <div class="timeline-left">
+          <p class="timeline-period mono">{{.Period}}</p>
+        </div>
+        <div class="timeline-body">
+          <h3 class="timeline-role">{{.Role}}</h3>
+          <p class="timeline-company mono">{{.Company}}</p>
+          <p class="timeline-desc">{{.Description}}</p>
+          {{if .Achievements}}
+          <ul class="achievement-list">
+            {{range .Achievements}}<li>{{.}}</li>{{end}}
+          </ul>
+          {{end}}
+          {{if .TechStack}}
+          <div class="tech-tags">
+            {{range .TechStack}}<span class="tag mono">{{.}}</span>{{end}}
+          </div>
+          {{end}}
+        </div>
+      </article>
+      {{end}}
+    </div>
+  </section>
+
+  <!-- ─── SKILLS ───────────────────────────────────────────────────────── -->
+  <section class="section" id="skills">
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-grid">
+      {{range .SkillCategories}}
+      {{$cat := .}}
+      {{$skills := index $.SkillGroups $cat}}
+      <div class="skill-category">
+        <h3 class="skill-cat-name mono">{{$cat}}</h3>
+        <ul class="skill-list">
+          {{range $skills}}
+          <li class="skill-row">
+            <span class="skill-name">{{.Name}}</span>
+            <span class="skill-badge level-{{.Level}}">{{.Level}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </div>
+      {{end}}
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS ─────────────────────────────────────────────────────── -->
+  <section class="section" id="projects">
+    <h2 class="section-title">Projects</h2>
+
+    <p class="section-empty-msg" id="proj-empty">No projects match this filter.</p>
+    <div class="projects-list">
+      {{range .Projects}}
+      <a class="project-row" href="{{safeURL .URL}}" target="_blank" rel="noopener" data-tags="{{tagStr .Tags}}">
+        <div class="project-row-main">
+          <h3 class="project-name">{{.Name}}</h3>
+          <p class="project-desc">{{.Description}}</p>
+          <div class="project-tags">
+            {{range .Tags}}<span class="tag mono">{{.}}</span>{{end}}
+          </div>
+        </div>
+        <div class="project-row-meta">
+          <span class="mono project-period">{{.Period}}</span>
+          {{if .Academic}}<span class="badge-academic">Academic</span>{{end}}
+          <span class="project-arrow">↗</span>
+        </div>
+      </a>
+      {{end}}
+    </div>
+  </section>
+
+  <!-- ─── EDUCATION & CERTS ────────────────────────────────────────────── -->
+  <section class="section" id="education">
+    <h2 class="section-title">Education &amp; Certificates</h2>
+
+    <div class="edu-block">
+      {{range .Education}}
+      <div class="edu-item">
+        <span class="mono edu-period">{{.Period}}</span>
+        <h3 class="edu-course">{{.Course}}</h3>
+        <p class="edu-institution mono">{{.Institution}}</p>
+        <p class="edu-desc">{{.Description}}</p>
+      </div>
+      {{end}}
+    </div>
+
+    <div class="certs-block">
+      <h3 class="certs-subtitle mono">Certificates</h3>
+      <div class="certs-grid" id="certs-grid">
+        {{range .Certificates}}
+        <a class="cert-card" href="{{safeURL .URL}}" target="_blank" rel="noopener">
+          <div class="cert-card-top">
+            <span class="cert-org mono">{{.Organization}}</span>
+            <span class="cert-arrow">↗</span>
+          </div>
+          <span class="cert-name">{{.Name}}</span>
+          <span class="cert-date mono">{{.IssueDate}}</span>
+        </a>
+        {{end}}
+      </div>
+      <button class="certs-toggle" id="certs-toggle" style="display:none">+ more</button>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <span class="mono footer-email">{{.Email}}</span>
+    <div class="footer-links">
+      <a href="{{safeURL .LinkedIn}}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="{{safeURL .GitHub}}" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>

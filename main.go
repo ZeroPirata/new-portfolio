@@ -1,0 +1,96 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"html/template"
+	"log"
+	"net/http"
+	"os"
+	"strings"
+
+	"portfolio/models"
+)
+
+const (
+	localProfileImage = "/static/images/profile.jpg"
+	careerJSONPath    = "career.json"
+	templatesGlob     = "templates/*.html"
+	staticDir         = "static"
+)
+
+func listenAddr() string {
+	if p := os.Getenv("PORT"); p != "" {
+		return ":" + p
+	}
+	return ":8080"
+}
+
+type server struct {
+	career    models.Career
+	templates *template.Template
+}
+
+func main() {
+	raw, err := os.ReadFile(careerJSONPath)
+	if err != nil {
+		log.Fatalf("read %s: %v", careerJSONPath, err)
+	}
+
+	var career models.Career
+	if err := json.Unmarshal(raw, &career); err != nil {
+		log.Fatalf("parse career.json: %v", err)
+	}
+	career.Contact.Phone = os.Getenv("PHONE_NUMBER")
+
+	tmpl, err := template.New("").Funcs(templateFuncs()).ParseGlob(templatesGlob)
+	if err != nil {
+		log.Fatalf("parse templates: %v", err)
+	}
+
+	s := &server{career: career, templates: tmpl}
+
+	mux := http.NewServeMux()
+	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir(staticDir))))
+	mux.HandleFunc("/pt", s.handlePT)
+	mux.HandleFunc("/", s.handleEN)
+
+	addr := listenAddr()
+	log.Printf("listening on http://localhost%s", addr)
+	log.Fatal(http.ListenAndServe(addr, mux))
+}
+
+func (s *server) handleEN(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		http.NotFound(w, r)
+		return
+	}
+	s.render(w, models.BuildPageData(s.career, "en", localProfileImage))
+}
+
+func (s *server) handlePT(w http.ResponseWriter, r *http.Request) {
+	s.render(w, models.BuildPageData(s.career, "pt", localProfileImage))
+}
+
+func (s *server) render(w http.ResponseWriter, data models.PageData) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	if err := s.templates.ExecuteTemplate(w, "index.html", data); err != nil {
+		log.Printf("template error: %v", err)
+		http.Error(w, "internal error", http.StatusInternalServerError)
+	}
+}
+
+func templateFuncs() template.FuncMap {
+	return template.FuncMap{
+		"safeURL":  func(s string) template.URL { return template.URL(s) },
+		"skillBar": func(percent int) string { return fmt.Sprintf("%d%%", percent) },
+		// tagStr joins a tag slice into a lowercase space-separated string for data-tags attributes
+		"tagStr": func(tags []string) string {
+			lowered := make([]string, len(tags))
+			for i, t := range tags {
+				lowered[i] = strings.ToLower(t)
+			}
+			return strings.Join(lowered, " ")
+		},
+	}
+}

@@ -1,0 +1,575 @@
+{
+  "icon":"https://media.licdn.com/dms/image/v2/D4D03AQGYbSDpXGE_3Q/profile-displayphoto-shrink_400_400/B4DZbtUrwvHQAg-/0/1747738345077?e=1778716800&v=beta&t=F-aQIidAqUFTSMEkIi-ym5aRBGIaDl4HXvsbgFye7Iw",
+  "contact": {
+    "full_name": "Gabriel Souza Bicho Nunes",
+    "email": "gabriel-bicho@gsbnunes.com.br"
+  },
+  "ptbr": {
+    "perfil": {
+      "sobre": "Engenheiro de Software Backend especialista em sistemas de alta performance e IoT. Sólida trajetória na construção de ecossistemas distribuídos e escaláveis com Go (Golang) e Python, cobrindo o ciclo completo de ingestão, tratamento e persistência de dados em tempo real com foco em baixa latência e alta disponibilidade. Domínio em Arquitetura Hexagonal, microsserviços, gRPC/Protobuf, GraphQL, WebSockets e protocolos de baixo nível (UDP/CRC-16). Projetista de pipelines assíncronos e resilientes com AWS SQS e Redis (fallback, DLQ, Goroutines). Experiência em infraestrutura GCP/AWS com Linux, Docker, Nginx, Envoy e gestão de identidades via Keycloak. Especialista em otimização de PostgreSQL (Query Tuning, CTEs, índices) e modernização de sistemas legados TOTVS Protheus para microsserviços modernos em Go."
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/gsbicho/",
+      "github": "https://github.com/ZeroPirata",
+      "portfolio": "https://portifolio-xi-sepia.vercel.app/"
+    },
+    "formacao": [
+      {
+        "instituicao": "FATEC - Faculdade de Tecnologia de São José dos Campos",
+        "curso": "Tecnólogo em Desenvolvimento de Software Multiplataforma",
+        "data_inicio": "2021-01-01",
+        "data_fim": "2024-12-31",
+        "descricao": "Curso focado em resolver problemas reais do mercado por meio do desenvolvimento de projetos em parceria com empresas: Oracle (sistema de gerenciamento de tarefas), UOL (plataforma de e-commerce com cross-selling), Dom Rock (análise de dados com PLN) e Tecsus (monitoramento ambiental com IoT)."
+      }
+    ],
+    "experiencias": [
+      {
+        "empresa": "TECSUS",
+        "cargo": "Estagiário de Desenvolvimento",
+        "descricao": "Atuação no desenvolvimento de soluções voltadas para telemetria e integração de dispositivos IoT, utilizando Python como principal linguagem para construção de serviços de alta disponibilidade e processamento de dados em tempo real.",
+        "emprego_atual": false,
+        "data_inicio": "2022-11-01",
+        "data_fim": "2024-03-31",
+        "stack": ["Python", "SQS", "DynamoDB", "MySQL", "PostgreSQL", "JavaScript", "TypeScript", "Docker", "Redis", "Git", "CI/CD", "Linux", "Flask", "FastAPI", "Amazon S3", "UDP", "Pytest", "GraphQL", "WebSocket"],
+        "conquistas": [
+          "Desenvolvi um serviço de alta performance para recepção e processamento de pacotes via protocolo UDP, implementando validação de integridade com CRC-16 e o padrão Factory (PackFactory) para parsing de múltiplos protocolos de dispositivos, garantindo escalabilidade e facilidade de manutenção.",
+          "Integrei o pipeline de ingestão de dados com Amazon SQS para desacoplamento e persistência das mensagens, assegurando a resiliência do fluxo de telemetria.",
+          "Desenvolvi um sistema de monitoramento IoT em tempo real com FastAPI e PostgreSQL, utilizando programação assíncrona (async/await) e WebSockets para gerenciar múltiplas conexões simultâneas com baixa latência.",
+          "Conduzi levantamento e análise de performance em rotas críticas de alto tráfego e participei ativamente da migração de arquitetura REST para GraphQL com Flask, eliminando overfetching e otimizando a comunicação entre front-end (JavaScript) e back-end.",
+          "Implementei suítes de testes automatizados com Pytest (unitários e de integração) e executei testes de carga para validar a estabilidade do sistema com mais de 100 dispositivos transmitindo dados simultaneamente."
+        ],
+        "tags": ["python", "javascript", "typescript", "docker", "redis", "git", "linux", "flask", "fastapi", "aws", "s3", "sqs", "dynamodb", "mysql", "postgresql", "udp", "iot", "pytest", "cicd", "backend", "microsservicos", "graphql", "websocket", "realtime"]
+      },
+      {
+        "empresa": "iez! Telecom",
+        "cargo": "Desenvolvedor Backend",
+        "descricao": "Atuação no desenvolvimento de sistemas críticos utilizando Go (Golang), focando em alta disponibilidade e escalabilidade através de protocolos como gRPC e Protobuf, com service proxy via Envoy, em infraestrutura GCP com Rocky Linux 9.",
+        "emprego_atual": false,
+        "data_inicio": "2024-09-01",
+        "data_fim": "2025-11-30",
+        "stack": ["Golang", "gRPC", "Protobuf", "Docker", "Redis", "PostgreSQL", "Git", "CI/CD", "Linux", "Google Cloud Platform", "Microservices", "REST APIs", "Keycloak", "Python", "Envoy", "SSL/TLS", "Nginx", "Shell Script", "Monitoring", "Logging", "Goroutines"],
+        "conquistas": [
+          "Projetei e implementei um sistema de gestão de assinaturas e provisionamento seguindo Arquitetura Hexagonal (Ports and Adapters), com CronJobs em Go para automação do ciclo de vida de usuários — incluindo controle automatizado de estados de conta e notificações proativas de consumo.",
+          "Desenvolvi um ecossistema resiliente para processamento de dados de rede L7 (DNS, Latência, Throughput) provenientes de dispositivos IoT, com arquitetura assíncrona capaz de lidar com centenas de dispositivos simultâneos e fluxo de fallback via Redis para garantia de perda zero de informações.",
+          "Otimizei consultas de séries temporais em grandes volumes de dados através de refatoração de queries complexas, implementação de CTEs, ajuste de índices estratégicos e camada de cache com Redis — reduzindo o tempo de resposta de 30 segundos para menos de 10 segundos.",
+          "Desenvolvi um worker de alta performance em Go para sincronização de bases de dados regulatórias do setor de telecomunicações, processando milhares de arquivos estruturados com monitoramento nativo do SO (Linux) e Goroutines para garantia de concorrência, integridade e rastreabilidade do processo.",
+          "Gerenciei infraestrutura em GCP, realizando configuração e otimização de proxies reversos para balanceamento de carga, administração de PostgreSQL (schemas, tuning e permissões) e centralização de autenticação e gestão de identidades com isolamento por tenant."
+        ],
+        "tags": ["golang", "grpc", "protobuf", "docker", "redis", "postgresql", "git", "cicd", "linux", "gcp", "microservices", "rest", "keycloak", "python", "envoy", "ssl", "tls", "nginx", "shell", "monitoring", "logging", "backend", "telecom", "observability", "cache", "sql", "goroutines", "concurrency", "hexagonal", "iot", "xml", "cron"]
+      },
+      {
+        "empresa": "liax Tech",
+        "cargo": "Desenvolvedor Pleno II",
+        "descricao": "Desenvolvimento de microsserviços de alta performance em Go (Fiber), especializados no processamento de motores de cálculo complexos para o setor de energia, garantindo baixa latência e alta disponibilidade para operações críticas.",
+        "emprego_atual": true,
+        "data_inicio": "2025-11-01",
+        "data_fim": null,
+        "stack": ["Golang", "Cobra", "Docker", "SQL", "Git", "BitBucket", "CI/CD", "Linux", "Microservices", "REST APIs", "Redis", "AWS SQS", "Fiber", "Protheus"],
+        "conquistas": [
+          "Desenvolvi microsserviços de alta performance em Go com Fiber para processamento de motores de cálculo complexos, garantindo baixa latência e alta disponibilidade para operações críticas no setor de energia.",
+          "Implementei arquitetura de mensageria e processamento assíncrono com AWS SQS, otimizando o throughput do motor de cálculo e garantindo a resiliência do sistema através do desacoplamento de serviços.",
+          "Realizei a modernização de sistemas legados, extraindo e refatorando regras de negócio complexas do ecossistema TOTVS Protheus para microsserviços modernos em Go, elevando significativamente a performance e a manutenibilidade.",
+          "Projetei camadas de integração entre o ERP Protheus e APIs externas com padrões de comunicação eficientes para garantir consistência de dados entre sistemas heterogêneos, incluindo monitoramento de filas e geração automática de registros SQL.",
+          "Participei ativamente de code reviews e discussões arquiteturais para manter a qualidade e confiabilidade dos serviços backend, além de produzir documentação técnica para endpoints e fluxos de integração."
+        ],
+        "tags": ["golang", "cobra", "docker", "sql", "git", "bitbucket", "cicd", "linux", "microservices", "rest", "redis", "aws", "sqs", "fiber", "backend", "energia", "protheus", "erp", "totvs"]
+      }
+    ],
+    "habilidades": [
+      { "categoria": "Linguagens",            "nome": "Go (Golang)",                      "nivel": "expert",       "tags": ["golang", "go", "backend"] },
+      { "categoria": "Linguagens",            "nome": "Python",                           "nivel": "advanced",     "tags": ["python", "backend", "scripting"] },
+      { "categoria": "Linguagens",            "nome": "SQL",                              "nivel": "advanced",     "tags": ["sql", "postgresql", "mysql", "database"] },
+      { "categoria": "Linguagens",            "nome": "TypeScript",                       "nivel": "intermediate", "tags": ["typescript", "javascript", "frontend"] },
+      { "categoria": "Linguagens",            "nome": "JavaScript",                       "nivel": "intermediate", "tags": ["javascript", "frontend"] },
+      { "categoria": "Linguagens",            "nome": "Shell Script",                     "nivel": "intermediate", "tags": ["shell", "linux", "scripting"] },
+      { "categoria": "Linguagens",            "nome": "C#",                               "nivel": "basic",        "tags": ["csharp", "dotnet", "backend"] },
+      { "categoria": "Linguagens",            "nome": "Java",                             "nivel": "basic",        "tags": ["java", "backend"] },
+
+      { "categoria": "APIs e Protocolos",     "nome": "APIs REST",                        "nivel": "expert",       "tags": ["rest", "api", "backend", "http"] },
+      { "categoria": "APIs e Protocolos",     "nome": "gRPC",                             "nivel": "expert",       "tags": ["grpc", "protobuf", "backend"] },
+      { "categoria": "APIs e Protocolos",     "nome": "Protobuf",                         "nivel": "expert",       "tags": ["protobuf", "grpc", "backend"] },
+      { "categoria": "APIs e Protocolos",     "nome": "GraphQL",                          "nivel": "advanced",     "tags": ["graphql", "api", "backend"] },
+      { "categoria": "APIs e Protocolos",     "nome": "WebSocket",                        "nivel": "advanced",     "tags": ["websocket", "realtime", "backend"] },
+      { "categoria": "APIs e Protocolos",     "nome": "UDP / CRC-16",                     "nivel": "intermediate", "tags": ["udp", "iot", "protocol", "networking"] },
+      { "categoria": "APIs e Protocolos",     "nome": "SSL/TLS",                          "nivel": "intermediate", "tags": ["ssl", "tls", "security", "networking"] },
+
+      { "categoria": "Frameworks Backend",    "nome": "FastAPI",                          "nivel": "advanced",     "tags": ["fastapi", "python", "api", "backend"] },
+      { "categoria": "Frameworks Backend",    "nome": "Fiber (Go)",                       "nivel": "intermediate", "tags": ["fiber", "golang", "api", "backend"] },
+      { "categoria": "Frameworks Backend",    "nome": "Flask",                            "nivel": "intermediate", "tags": ["flask", "python", "api", "backend"] },
+      { "categoria": "Frameworks Backend",    "nome": "Cobra (CLI Go)",                   "nivel": "intermediate", "tags": ["cobra", "golang", "cli", "backend"] },
+      { "categoria": "Frameworks Backend",    "nome": "Node.js",                          "nivel": "basic",        "tags": ["nodejs", "javascript", "backend"] },
+      { "categoria": "Frameworks Backend",    "nome": "Spring Boot",                      "nivel": "basic",        "tags": ["spring", "java", "backend"] },
+      { "categoria": "Frameworks Backend",    "nome": "Entity Framework",                 "nivel": "basic",        "tags": ["entity-framework", "dotnet", "orm", "database"] },
+
+      { "categoria": "Arquitetura e Design",  "nome": "Microsserviços",                   "nivel": "expert",       "tags": ["microservices", "distributed", "backend"] },
+      { "categoria": "Arquitetura e Design",  "nome": "Sistemas Distribuídos",            "nivel": "advanced",     "tags": ["distributed", "microservices", "backend"] },
+      { "categoria": "Arquitetura e Design",  "nome": "Arquitetura Hexagonal",            "nivel": "advanced",     "tags": ["hexagonal", "ports-adapters", "architecture", "backend"] },
+      { "categoria": "Arquitetura e Design",  "nome": "Padrões de Projeto",               "nivel": "advanced",     "tags": ["design-patterns", "factory", "singleton", "architecture"] },
+      { "categoria": "Arquitetura e Design",  "nome": "Design de Sistemas",               "nivel": "advanced",     "tags": ["system-design", "architecture", "backend"] },
+      { "categoria": "Arquitetura e Design",  "nome": "Concorrência / Goroutines",        "nivel": "advanced",     "tags": ["goroutines", "concurrency", "golang", "async"] },
+      { "categoria": "Arquitetura e Design",  "nome": "Mensageria Assíncrona",            "nivel": "advanced",     "tags": ["messaging", "async", "sqs", "queue", "resilience"] },
+
+      { "categoria": "Banco de Dados",        "nome": "PostgreSQL",                       "nivel": "advanced",     "tags": ["postgresql", "sql", "database"] },
+      { "categoria": "Banco de Dados",        "nome": "Redis",                            "nivel": "advanced",     "tags": ["redis", "cache", "database"] },
+      { "categoria": "Banco de Dados",        "nome": "Otimização de Performance (BD)",   "nivel": "advanced",     "tags": ["performance", "query-tuning", "cte", "index", "postgresql"] },
+      { "categoria": "Banco de Dados",        "nome": "MySQL",                            "nivel": "intermediate", "tags": ["mysql", "sql", "database"] },
+      { "categoria": "Banco de Dados",        "nome": "Amazon DynamoDB",                  "nivel": "intermediate", "tags": ["dynamodb", "aws", "nosql", "database"] },
+      { "categoria": "Banco de Dados",        "nome": "MongoDB",                          "nivel": "intermediate", "tags": ["mongodb", "nosql", "database"] },
+      { "categoria": "Banco de Dados",        "nome": "NoSQL",                            "nivel": "intermediate", "tags": ["nosql", "dynamodb", "mongodb", "database"] },
+
+      { "categoria": "Mensageria e Resiliência", "nome": "AWS SQS",                       "nivel": "advanced",     "tags": ["aws", "sqs", "queue", "cloud", "messaging"] },
+
+      { "categoria": "Cloud, Infra e DevOps", "nome": "Docker",                           "nivel": "advanced",     "tags": ["docker", "containers", "devops"] },
+      { "categoria": "Cloud, Infra e DevOps", "nome": "Linux",                            "nivel": "advanced",     "tags": ["linux", "shell", "ops", "devops"] },
+      { "categoria": "Cloud, Infra e DevOps", "nome": "Google Cloud Platform",            "nivel": "advanced",     "tags": ["gcp", "cloud", "devops"] },
+      { "categoria": "Cloud, Infra e DevOps", "nome": "Nginx",                            "nivel": "advanced",     "tags": ["nginx", "proxy", "networking", "load-balancer"] },
+      { "categoria": "Cloud, Infra e DevOps", "nome": "Envoy",                            "nivel": "advanced",     "tags": ["envoy", "proxy", "grpc", "networking"] },
+      { "categoria": "Cloud, Infra e DevOps", "nome": "Git",                              "nivel": "advanced",     "tags": ["git", "github", "bitbucket", "vcs"] },
+      { "categoria": "Cloud, Infra e DevOps", "nome": "Monitoramento e Observabilidade",  "nivel": "intermediate", "tags": ["monitoring", "logging", "observability", "devops"] },
+      { "categoria": "Cloud, Infra e DevOps", "nome": "Amazon EC2",                       "nivel": "intermediate", "tags": ["aws", "ec2", "cloud", "devops"] },
+      { "categoria": "Cloud, Infra e DevOps", "nome": "Amazon S3",                        "nivel": "intermediate", "tags": ["aws", "s3", "cloud", "storage"] },
+      { "categoria": "Cloud, Infra e DevOps", "nome": "CI/CD",                            "nivel": "intermediate", "tags": ["cicd", "devops", "automation"] },
+      { "categoria": "Cloud, Infra e DevOps", "nome": "BitBucket",                        "nivel": "intermediate", "tags": ["bitbucket", "git", "vcs"] },
+
+      { "categoria": "Segurança e IAM",       "nome": "Keycloak",                         "nivel": "advanced",     "tags": ["keycloak", "iam", "auth", "security"] },
+
+      { "categoria": "Qualidade e Testes",    "nome": "Pytest",                           "nivel": "advanced",     "tags": ["pytest", "testing", "python"] },
+      { "categoria": "Qualidade e Testes",    "nome": "Otimização de Performance",        "nivel": "advanced",     "tags": ["performance", "optimization", "backend"] },
+      { "categoria": "Qualidade e Testes",    "nome": "Cypress",                          "nivel": "basic",        "tags": ["cypress", "testing", "frontend"] },
+      { "categoria": "Qualidade e Testes",    "nome": "Jest",                             "nivel": "basic",        "tags": ["jest", "testing", "javascript"] },
+      { "categoria": "Qualidade e Testes",    "nome": "SonarQube",                        "nivel": "basic",        "tags": ["sonarqube", "qualidade", "devops"] },
+
+      { "categoria": "Legados e ERP",         "nome": "TOTVS Protheus",                   "nivel": "intermediate", "tags": ["protheus", "totvs", "advpl", "erp", "legado"] },
+
+      { "categoria": "Frontend e Mobile",     "nome": "React Native",                     "nivel": "basic",        "tags": ["react-native", "mobile", "javascript"] },
+      { "categoria": "Frontend e Mobile",     "nome": "React.js",                         "nivel": "basic",        "tags": ["react", "frontend", "javascript"] },
+      { "categoria": "Frontend e Mobile",     "nome": "Expo",                             "nivel": "basic",        "tags": ["expo", "react-native", "mobile"] },
+      { "categoria": "Frontend e Mobile",     "nome": "Firebase",                         "nivel": "basic",        "tags": ["firebase", "nosql", "cloud"] },
+
+      { "categoria": "IoT e Embarcados",      "nome": "ESP32",                            "nivel": "basic",        "tags": ["esp32", "iot", "microcontrolador"] },
+      { "categoria": "IoT e Embarcados",      "nome": "PLN",                              "nivel": "basic",        "tags": ["pln", "nlp", "python", "data"] },
+
+      { "categoria": "Metodologias e Idiomas","nome": "Scrum",                            "nivel": "advanced",     "tags": ["scrum", "agile", "metodologia"] },
+      { "categoria": "Metodologias e Idiomas","nome": "Inglês",                           "nivel": "advanced",     "tags": ["ingles", "english", "idioma"] },
+      { "categoria": "Metodologias e Idiomas","nome": "JIRA",                             "nivel": "intermediate", "tags": ["jira", "agile", "gestao"] }
+    ],
+    "projetos": [
+      {
+        "nome": "DataBoost — Dom Rock",
+        "descricao": "Dashboards dinâmicos com filtros para análise de avaliações de produtos de clientes, com dados processados via técnicas de Processamento de Linguagem Natural (PLN). Projeto desenvolvido em parceria com a Dom Rock na FATEC.",
+        "url": "https://github.com/TheAchieversDSM/API-2024.1",
+        "tags": ["python", "typescript", "pln", "nlp", "data", "dashboard", "backend"],
+        "data_inicio": "2024-03-01",
+        "data_fim": "2024-06-30",
+        "academico": true
+      },
+      {
+        "nome": "Service DotNet",
+        "descricao": "Projeto backend sem interface web inspirado no Letterboxd, desenvolvido em C# com Swagger/OpenAPI. Foco em prática de arquitetura backend com Entity Framework e PostgreSQL.",
+        "url": "https://github.com/ZeroPirata/service-dotnet",
+        "tags": ["csharp", "dotnet", "postgresql", "entity-framework", "swagger", "rest", "backend"],
+        "data_inicio": "2024-01-01",
+        "data_fim": "2024-01-28",
+        "academico": false
+      },
+      {
+        "nome": "Task Tracker Mobile Application — Oracle",
+        "descricao": "Aplicativo mobile de gerenciamento de tarefas com priorização e dashboards de resultados, desenvolvido em parceria com a Oracle Academy na FATEC.",
+        "url": "https://github.com/TheAchieversDSM/API-2023.2",
+        "tags": ["react-native", "typescript", "mobile", "firebase", "devops", "scrum"],
+        "data_inicio": "2023-07-01",
+        "data_fim": "2024-11-30",
+        "academico": true
+      },
+      {
+        "nome": "Social Networking Platform",
+        "descricao": "Rede social mobile desenvolvida com Expo e Firebase para gerenciamento de dados, implementando ampla gama de funcionalidades com foco em UX intuitiva.",
+        "url": "https://github.com/ZeroPirata/MobileApp",
+        "tags": ["react-native", "typescript", "firebase", "mobile", "expo"],
+        "data_inicio": "2023-01-01",
+        "data_fim": "2023-06-30",
+        "academico": true
+      },
+      {
+        "nome": "Weather Station Web Application — Tecsus",
+        "descricao": "Aplicação web para gerenciamento de estações meteorológicas de baixo custo, com coleta de dados via dispositivo IoT (ESP32), sistema de alertas, dashboards e área educativa. Desenvolvido em parceria com a Tecsus na FATEC.",
+        "url": "https://github.com/TheAchieversDSM/API-2023.1",
+        "tags": ["typescript", "docker", "aws", "ec2", "s3", "cicd", "iot", "esp32", "nodejs", "react", "jest", "cypress", "sonarqube", "scrum", "backend"],
+        "data_inicio": "2023-03-01",
+        "data_fim": "2023-11-30",
+        "academico": true
+      },
+      {
+        "nome": "Web Application for Cross-Selling Management — UOL",
+        "descricao": "Plataforma de e-commerce com foco em cross-selling, sugerindo produtos relacionados durante a navegação para aumentar receita. Desenvolvida em parceria com a UOL na FATEC.",
+        "url": "https://github.com/Group-NoName/NoName-Uol",
+        "tags": ["typescript", "mongodb", "nosql", "react", "java", "frontend", "backend", "ecommerce"],
+        "data_inicio": "2022-07-01",
+        "data_fim": "2022-11-30",
+        "academico": true
+      },
+      {
+        "nome": "Human Resources Management Web Application — Ionic Health",
+        "descricao": "Aplicação web de gestão de RH com gerenciamento de colaboradores, departamentos, cargos, salários e onboarding automatizado. Desenvolvida em parceria com a Ionic Health na FATEC.",
+        "url": "https://github.com/excalibur-coders/IONICRH",
+        "tags": ["typescript", "nodejs", "react", "mysql", "aws", "s3", "scrum", "frontend", "backend"],
+        "data_inicio": "2022-01-01",
+        "data_fim": "2022-06-30",
+        "academico": true
+      },
+      {
+        "nome": "Communication Platform for Fatec University",
+        "descricao": "Portal de comunicação interna para a FATEC-SJC desenvolvido durante a pandemia, permitindo exibição e geração de avisos gerais ou específicos por perfil (docentes, alunos e administrativo), respeitando hierarquias institucionais.",
+        "url": "https://github.com/Monkey-Type/API-DSM",
+        "tags": ["javascript", "css", "flask", "mysql", "python", "frontend", "backend"],
+        "data_inicio": "2021-08-01",
+        "data_fim": "2021-11-30",
+        "academico": true
+      },
+      {
+        "nome": "Plataforma de Geração Automatizada de Currículos",
+        "descricao": "Plataforma end-to-end para geração automatizada de documentos profissionais personalizados, construída do zero com foco em performance e escalabilidade. Arquitetura orientada a eventos com worker concorrente em Go, pipeline assíncrono de múltiplas etapas, cache distribuído com Redis, geração de PDF via renderização HTML/CSS server-side e integração com APIs externas. Todo o ciclo — desde a coleta de dados até a entrega do documento final — é orquestrado sem intervenção manual.",
+        "url": "https://github.com/ZeroPirata/jubilant-fishstick",
+        "tags": ["golang", "python", "postgres", "redis", "docker", "llm", "backend", "worker", "async"],
+        "data_inicio": "2026-04-01",
+        "data_fim": "2026-04-30",
+        "academico": false
+      }
+    ],
+    "certificados": [
+      {
+        "nome": "SQL (Advanced)",
+        "organizacao": "HackerRank",
+        "data_emissao": "2025-10-01",
+        "url": "https://www.hackerrank.com/certificates/iframe/1a5a44439aba",
+        "tags": ["sql", "postgresql", "database", "advanced"]
+      },
+      {
+        "nome": "SQL (Intermediate)",
+        "organizacao": "HackerRank",
+        "data_emissao": "2025-10-01",
+        "url": "https://www.hackerrank.com/certificates/iframe/7999258663e0",
+        "tags": ["sql", "postgresql", "database", "intermediate"]
+      },
+      {
+        "nome": "SQL (Basic)",
+        "organizacao": "HackerRank",
+        "data_emissao": "2025-10-01",
+        "url": "https://www.hackerrank.com/certificates/iframe/3e7a0088f712",
+        "tags": ["sql", "postgresql", "database", "basic"]
+      },
+      {
+        "nome": "Go (Basic)",
+        "organizacao": "HackerRank",
+        "data_emissao": "2025-10-01",
+        "url": "https://www.hackerrank.com/certificates/iframe/89792e583aee",
+        "tags": ["golang", "go", "backend"]
+      }
+    ],
+    "filtros_vaga": [
+      "golang", "go", "python", "typescript", "javascript", "c#", "java", "shell script", ".net", "entity framework",
+      "backend engineer", "software engineer", "backend developer", "desenvolvedor backend", "engenheiro de software",
+      "engenheiro backend", "desenvolvedor pleno", "desenvolvedor sênior", "mid-level", "pleno", "senior", "sênior",
+      "grpc", "microservices", "microsserviços", "distributed systems", "sistemas distribuídos",
+      "rest api", "rest apis", "protobuf", "graphql", "websocket", "ssl/tls",
+      "hexagonal architecture", "arquitetura hexagonal", "ports and adapters", "design patterns", "padrões de projeto",
+      "event-driven", "orientado a eventos", "goroutines", "concorrência", "async", "assíncrono",
+      "postgresql", "postgres", "redis", "nosql", "sql", "query tuning", "otimização de queries", "cte",
+      "dynamodb", "mongodb", "mysql",
+      "docker", "kubernetes", "gcp", "google cloud", "aws", "ci/cd", "nginx", "envoy",
+      "linux", "rocky linux", "load balancer", "observability", "logging", "monitoring", "monitoramento",
+      "keycloak", "iam", "segurança", "autenticação",
+      "fiber", "cobra", "fastapi", "flask", "spring boot", "node.js",
+      "iot", "telecom", "energia", "energy", "fintech", "queue", "fila", "sqs", "mensageria", "telemetria",
+      "totvs", "protheus", "advpl", "legado", "modernização", "erp",
+      "udp", "crc-16", "xml", "amazon s3", "amazon ec2", "firebase",
+      "pytest", "jest", "cypress", "sonarqube",
+      "react", "react native", "expo",
+      "esp32", "pln", "nlp", "swagger", "openapi",
+      "scrum", "jira", "bitbucket", "git", "inglês", "english"
+    ]
+  },
+  "en": {
+    "profile": {
+      "about": "Backend Software Engineer specializing in high-performance systems and IoT. Solid track record building distributed and scalable ecosystems with Go (Golang) and Python, covering the complete data lifecycle — from real-time ingestion and processing to persistence — with a focus on low latency and high availability. Proficient in Hexagonal Architecture, microservices, gRPC/Protobuf, GraphQL, WebSockets, and low-level protocols (UDP/CRC-16). Designer of asynchronous and resilient pipelines with AWS SQS and Redis (fallback, DLQ, Goroutines). Experienced in GCP/AWS infrastructure with Linux, Docker, Nginx, Envoy, and identity management via Keycloak. Specialist in PostgreSQL optimization (Query Tuning, CTEs, indexes) and modernization of legacy TOTVS Protheus systems into modern Go microservices."
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/gsbicho/",
+      "github": "https://github.com/ZeroPirata",
+      "portfolio": "https://portifolio-xi-sepia.vercel.app/"
+    },
+    "education": [
+      {
+        "institution": "FATEC - College of Technology of São José dos Campos",
+        "course": "Technologist in Multiplatform Software Development",
+        "start_date": "2021-01-01",
+        "end_date": "2024-12-31",
+        "description": "Course focused on solving real-world market problems through project development in partnership with companies: Oracle (task management system), UOL (e-commerce platform with cross-selling), Dom Rock (data analysis with NLP), and Tecsus (environmental monitoring with IoT)."
+      }
+    ],
+    "experiences": [
+      {
+        "company": "TECSUS",
+        "role": "Development Intern",
+        "description": "Worked on the development of solutions for telemetry and IoT device integration, using Python as the primary language to build high-availability services and real-time data processing.",
+        "is_current_job": false,
+        "start_date": "2022-11-01",
+        "end_date": "2024-03-31",
+        "tech_stack": ["Python", "SQS", "DynamoDB", "MySQL", "PostgreSQL", "JavaScript", "TypeScript", "Docker", "Redis", "Git", "CI/CD", "Linux", "Flask", "FastAPI", "Amazon S3", "UDP", "Pytest", "GraphQL", "WebSocket"],
+        "achievements": [
+          "Developed a high-performance service for receiving and processing packets via UDP protocol, implementing integrity validation with CRC-16 and the Factory pattern (PackFactory) for parsing multiple device protocols, ensuring scalability and ease of maintenance.",
+          "Integrated the data ingestion pipeline with Amazon SQS for decoupling and message persistence, ensuring the resilience of the telemetry flow.",
+          "Built a real-time IoT monitoring system with FastAPI and PostgreSQL, using asynchronous programming (async/await) and WebSockets to manage multiple simultaneous connections with low latency.",
+          "Conducted performance analysis on critical high-traffic routes and actively participated in the migration from REST to GraphQL with Flask, eliminating overfetching and optimizing communication between the front-end (JavaScript) and back-end.",
+          "Implemented automated test suites with Pytest (unit and integration) and executed load tests to validate system stability with over 100 devices transmitting data simultaneously."
+        ],
+        "tags": ["python", "javascript", "typescript", "docker", "redis", "git", "linux", "flask", "fastapi", "aws", "s3", "sqs", "dynamodb", "mysql", "postgresql", "udp", "iot", "pytest", "cicd", "backend", "microservices", "graphql", "websocket", "realtime"]
+      },
+      {
+        "company": "iez! Telecom",
+        "role": "Backend Developer",
+        "description": "Development of critical systems using Go (Golang), focusing on high availability and scalability through gRPC and Protobuf protocols, with service proxy via Envoy, on GCP infrastructure with Rocky Linux 9.",
+        "is_current_job": false,
+        "start_date": "2024-09-01",
+        "end_date": "2025-11-30",
+        "tech_stack": ["Golang", "gRPC", "Protobuf", "Docker", "Redis", "PostgreSQL", "Git", "CI/CD", "Linux", "Google Cloud Platform", "Microservices", "REST APIs", "Keycloak", "Python", "Envoy", "SSL/TLS", "Nginx", "Shell Script", "Monitoring", "Logging", "Goroutines"],
+        "achievements": [
+          "Designed and implemented a subscription management and provisioning system following Hexagonal Architecture (Ports and Adapters), with CronJobs in Go to automate the user lifecycle — including automated account state control and proactive consumption notifications.",
+          "Built a resilient ecosystem for processing L7 network data (DNS, Latency, Throughput) from IoT devices, with an asynchronous architecture capable of handling hundreds of simultaneous devices and a Redis fallback flow to ensure zero data loss.",
+          "Optimized time-series queries on large data volumes through complex query refactoring, CTE implementation, strategic index tuning, and a Redis cache layer — reducing response time from 30 seconds to under 10 seconds.",
+          "Developed a high-performance Go worker for synchronizing regulatory databases in the telecommunications sector, processing thousands of structured files using native OS monitoring (Linux) and Goroutines for concurrency, data integrity, and process traceability.",
+          "Managed GCP infrastructure, including reverse proxy configuration and optimization for load balancing, PostgreSQL administration (schemas, tuning, and permissions), and centralized authentication and identity management with tenant isolation."
+        ],
+        "tags": ["golang", "grpc", "protobuf", "docker", "redis", "postgresql", "git", "cicd", "linux", "gcp", "microservices", "rest", "keycloak", "python", "envoy", "ssl", "tls", "nginx", "shell", "monitoring", "logging", "backend", "telecom", "observability", "cache", "sql", "goroutines", "concurrency", "hexagonal", "iot", "xml", "cron"]
+      },
+      {
+        "company": "liax Tech",
+        "role": "Mid-Level Developer II",
+        "description": "Development of high-performance microservices in Go (Fiber), specialized in processing complex calculation engines for the energy sector, ensuring low latency and high availability for critical operations.",
+        "is_current_job": true,
+        "start_date": "2025-11-01",
+        "end_date": null,
+        "tech_stack": ["Golang", "Cobra", "Docker", "SQL", "Git", "BitBucket", "CI/CD", "Linux", "Microservices", "REST APIs", "Redis", "AWS SQS", "Fiber", "Protheus"],
+        "achievements": [
+          "Developed high-performance microservices in Go with Fiber for processing complex calculation engines, ensuring low latency and high availability for critical operations in the energy sector.",
+          "Implemented a messaging and asynchronous processing architecture with AWS SQS, optimizing calculation engine throughput and ensuring system resilience through service decoupling.",
+          "Modernized legacy systems by extracting and refactoring complex business rules from the TOTVS Protheus ecosystem into modern Go microservices, significantly improving performance and maintainability.",
+          "Designed integration layers between the Protheus ERP and external APIs with efficient communication patterns to ensure data consistency between heterogeneous systems, including queue monitoring and automatic SQL record generation.",
+          "Actively participated in code reviews and architectural discussions to maintain the quality and reliability of backend services, as well as producing technical documentation for endpoints and integration flows."
+        ],
+        "tags": ["golang", "cobra", "docker", "sql", "git", "bitbucket", "cicd", "linux", "microservices", "rest", "redis", "aws", "sqs", "fiber", "backend", "energy", "protheus", "erp", "totvs"]
+      }
+    ],
+    "skills": [
+      { "category": "Languages",              "name": "Go (Golang)",                      "level": "expert",       "tags": ["golang", "go", "backend"] },
+      { "category": "Languages",              "name": "Python",                           "level": "advanced",     "tags": ["python", "backend", "scripting"] },
+      { "category": "Languages",              "name": "SQL",                              "level": "advanced",     "tags": ["sql", "postgresql", "mysql", "database"] },
+      { "category": "Languages",              "name": "TypeScript",                       "level": "intermediate", "tags": ["typescript", "javascript", "frontend"] },
+      { "category": "Languages",              "name": "JavaScript",                       "level": "intermediate", "tags": ["javascript", "frontend"] },
+      { "category": "Languages",              "name": "Shell Script",                     "level": "intermediate", "tags": ["shell", "linux", "scripting"] },
+      { "category": "Languages",              "name": "C#",                               "level": "basic",        "tags": ["csharp", "dotnet", "backend"] },
+      { "category": "Languages",              "name": "Java",                             "level": "basic",        "tags": ["java", "backend"] },
+
+      { "category": "APIs & Protocols",       "name": "REST APIs",                        "level": "expert",       "tags": ["rest", "api", "backend", "http"] },
+      { "category": "APIs & Protocols",       "name": "gRPC",                             "level": "expert",       "tags": ["grpc", "protobuf", "backend"] },
+      { "category": "APIs & Protocols",       "name": "Protobuf",                         "level": "expert",       "tags": ["protobuf", "grpc", "backend"] },
+      { "category": "APIs & Protocols",       "name": "GraphQL",                          "level": "advanced",     "tags": ["graphql", "api", "backend"] },
+      { "category": "APIs & Protocols",       "name": "WebSocket",                        "level": "advanced",     "tags": ["websocket", "realtime", "backend"] },
+      { "category": "APIs & Protocols",       "name": "UDP / CRC-16",                     "level": "intermediate", "tags": ["udp", "iot", "protocol", "networking"] },
+      { "category": "APIs & Protocols",       "name": "SSL/TLS",                          "level": "intermediate", "tags": ["ssl", "tls", "security", "networking"] },
+
+      { "category": "Backend Frameworks",     "name": "FastAPI",                          "level": "advanced",     "tags": ["fastapi", "python", "api", "backend"] },
+      { "category": "Backend Frameworks",     "name": "Fiber (Go)",                       "level": "intermediate", "tags": ["fiber", "golang", "api", "backend"] },
+      { "category": "Backend Frameworks",     "name": "Flask",                            "level": "intermediate", "tags": ["flask", "python", "api", "backend"] },
+      { "category": "Backend Frameworks",     "name": "Cobra (CLI Go)",                   "level": "intermediate", "tags": ["cobra", "golang", "cli", "backend"] },
+      { "category": "Backend Frameworks",     "name": "Node.js",                          "level": "basic",        "tags": ["nodejs", "javascript", "backend"] },
+      { "category": "Backend Frameworks",     "name": "Spring Boot",                      "level": "basic",        "tags": ["spring", "java", "backend"] },
+      { "category": "Backend Frameworks",     "name": "Entity Framework",                 "level": "basic",        "tags": ["entity-framework", "dotnet", "orm", "database"] },
+
+      { "category": "Architecture & Design",  "name": "Microservices",                    "level": "expert",       "tags": ["microservices", "distributed", "backend"] },
+      { "category": "Architecture & Design",  "name": "Distributed Systems",              "level": "advanced",     "tags": ["distributed", "microservices", "backend"] },
+      { "category": "Architecture & Design",  "name": "Hexagonal Architecture",           "level": "advanced",     "tags": ["hexagonal", "ports-adapters", "architecture", "backend"] },
+      { "category": "Architecture & Design",  "name": "Design Patterns",                  "level": "advanced",     "tags": ["design-patterns", "factory", "singleton", "architecture"] },
+      { "category": "Architecture & Design",  "name": "System Design",                    "level": "advanced",     "tags": ["system-design", "architecture", "backend"] },
+      { "category": "Architecture & Design",  "name": "Concurrency / Goroutines",         "level": "advanced",     "tags": ["goroutines", "concurrency", "golang", "async"] },
+      { "category": "Architecture & Design",  "name": "Asynchronous Messaging",           "level": "advanced",     "tags": ["messaging", "async", "sqs", "queue", "resilience"] },
+
+      { "category": "Databases",              "name": "PostgreSQL",                       "level": "advanced",     "tags": ["postgresql", "sql", "database"] },
+      { "category": "Databases",              "name": "Redis",                            "level": "advanced",     "tags": ["redis", "cache", "database"] },
+      { "category": "Databases",              "name": "Database Performance Optimization","level": "advanced",     "tags": ["performance", "query-tuning", "cte", "index", "postgresql"] },
+      { "category": "Databases",              "name": "MySQL",                            "level": "intermediate", "tags": ["mysql", "sql", "database"] },
+      { "category": "Databases",              "name": "Amazon DynamoDB",                  "level": "intermediate", "tags": ["dynamodb", "aws", "nosql", "database"] },
+      { "category": "Databases",              "name": "MongoDB",                          "level": "intermediate", "tags": ["mongodb", "nosql", "database"] },
+      { "category": "Databases",              "name": "NoSQL",                            "level": "intermediate", "tags": ["nosql", "dynamodb", "mongodb", "database"] },
+
+      { "category": "Messaging & Resilience", "name": "AWS SQS",                          "level": "advanced",     "tags": ["aws", "sqs", "queue", "cloud", "messaging"] },
+
+      { "category": "Cloud, Infra & DevOps",  "name": "Docker",                           "level": "advanced",     "tags": ["docker", "containers", "devops"] },
+      { "category": "Cloud, Infra & DevOps",  "name": "Linux",                            "level": "advanced",     "tags": ["linux", "shell", "ops", "devops"] },
+      { "category": "Cloud, Infra & DevOps",  "name": "Google Cloud Platform",            "level": "advanced",     "tags": ["gcp", "cloud", "devops"] },
+      { "category": "Cloud, Infra & DevOps",  "name": "Nginx",                            "level": "advanced",     "tags": ["nginx", "proxy", "networking", "load-balancer"] },
+      { "category": "Cloud, Infra & DevOps",  "name": "Envoy",                            "level": "advanced",     "tags": ["envoy", "proxy", "grpc", "networking"] },
+      { "category": "Cloud, Infra & DevOps",  "name": "Git",                              "level": "advanced",     "tags": ["git", "github", "bitbucket", "vcs"] },
+      { "category": "Cloud, Infra & DevOps",  "name": "Monitoring & Observability",       "level": "intermediate", "tags": ["monitoring", "logging", "observability", "devops"] },
+      { "category": "Cloud, Infra & DevOps",  "name": "Amazon EC2",                       "level": "intermediate", "tags": ["aws", "ec2", "cloud", "devops"] },
+      { "category": "Cloud, Infra & DevOps",  "name": "Amazon S3",                        "level": "intermediate", "tags": ["aws", "s3", "cloud", "storage"] },
+      { "category": "Cloud, Infra & DevOps",  "name": "CI/CD",                            "level": "intermediate", "tags": ["cicd", "devops", "automation"] },
+      { "category": "Cloud, Infra & DevOps",  "name": "BitBucket",                        "level": "intermediate", "tags": ["bitbucket", "git", "vcs"] },
+
+      { "category": "Security & IAM",         "name": "Keycloak",                         "level": "advanced",     "tags": ["keycloak", "iam", "auth", "security"] },
+
+      { "category": "Quality & Testing",      "name": "Pytest",                           "level": "advanced",     "tags": ["pytest", "testing", "python"] },
+      { "category": "Quality & Testing",      "name": "Performance Optimization",         "level": "advanced",     "tags": ["performance", "optimization", "backend"] },
+      { "category": "Quality & Testing",      "name": "Cypress",                          "level": "basic",        "tags": ["cypress", "testing", "frontend"] },
+      { "category": "Quality & Testing",      "name": "Jest",                             "level": "basic",        "tags": ["jest", "testing", "javascript"] },
+      { "category": "Quality & Testing",      "name": "SonarQube",                        "level": "basic",        "tags": ["sonarqube", "quality", "devops"] },
+
+      { "category": "Legacy & ERP",           "name": "TOTVS Protheus",                   "level": "intermediate", "tags": ["protheus", "totvs", "advpl", "erp", "legacy"] },
+
+      { "category": "Frontend & Mobile",      "name": "React Native",                     "level": "basic",        "tags": ["react-native", "mobile", "javascript"] },
+      { "category": "Frontend & Mobile",      "name": "React.js",                         "level": "basic",        "tags": ["react", "frontend", "javascript"] },
+      { "category": "Frontend & Mobile",      "name": "Expo",                             "level": "basic",        "tags": ["expo", "react-native", "mobile"] },
+      { "category": "Frontend & Mobile",      "name": "Firebase",                         "level": "basic",        "tags": ["firebase", "nosql", "cloud"] },
+
+      { "category": "IoT & Embedded",         "name": "ESP32",                            "level": "basic",        "tags": ["esp32", "iot", "microcontroller"] },
+      { "category": "IoT & Embedded",         "name": "NLP",                              "level": "basic",        "tags": ["pln", "nlp", "python", "data"] },
+
+      { "category": "Methodologies & Languages", "name": "Scrum",                         "level": "advanced",     "tags": ["scrum", "agile", "methodology"] },
+      { "category": "Methodologies & Languages", "name": "English",                       "level": "advanced",     "tags": ["ingles", "english", "language"] },
+      { "category": "Methodologies & Languages", "name": "JIRA",                          "level": "intermediate", "tags": ["jira", "agile", "management"] }
+    ],
+    "projects": [
+      {
+        "name": "DataBoost — Dom Rock",
+        "description": "Dynamic dashboards with filters for analyzing customer product reviews, with data processed through Natural Language Processing (NLP) techniques. Project developed in partnership with Dom Rock at FATEC.",
+        "url": "https://github.com/TheAchieversDSM/API-2024.1",
+        "tags": ["python", "typescript", "pln", "nlp", "data", "dashboard", "backend"],
+        "start_date": "2024-03-01",
+        "end_date": "2024-06-30",
+        "academic": true
+      },
+      {
+        "name": "Service DotNet",
+        "description": "Backend project without a web interface inspired by Letterboxd, built in C# with Swagger/OpenAPI. Focus on backend architecture practice with Entity Framework and PostgreSQL.",
+        "url": "https://github.com/ZeroPirata/service-dotnet",
+        "tags": ["csharp", "dotnet", "postgresql", "entity-framework", "swagger", "rest", "backend"],
+        "start_date": "2024-01-01",
+        "end_date": "2024-01-28",
+        "academic": false
+      },
+      {
+        "name": "Task Tracker Mobile Application — Oracle",
+        "description": "Mobile task management app with prioritization and result dashboards, developed in partnership with Oracle Academy at FATEC.",
+        "url": "https://github.com/TheAchieversDSM/API-2023.2",
+        "tags": ["react-native", "typescript", "mobile", "firebase", "devops", "scrum"],
+        "start_date": "2023-07-01",
+        "end_date": "2024-11-30",
+        "academic": true
+      },
+      {
+        "name": "Social Networking Platform",
+        "description": "Mobile social network developed with Expo and Firebase for data management, implementing a wide range of features with a focus on intuitive UX.",
+        "url": "https://github.com/ZeroPirata/MobileApp",
+        "tags": ["react-native", "typescript", "firebase", "mobile", "expo"],
+        "start_date": "2023-01-01",
+        "end_date": "2023-06-30",
+        "academic": true
+      },
+      {
+        "name": "Weather Station Web Application — Tecsus",
+        "description": "Web application for managing low-cost weather stations, with data collection via IoT device (ESP32), an alert system, dashboards, and an educational area. Developed in partnership with Tecsus at FATEC.",
+        "url": "https://github.com/TheAchieversDSM/API-2023.1",
+        "tags": ["typescript", "docker", "aws", "ec2", "s3", "cicd", "iot", "esp32", "nodejs", "react", "jest", "cypress", "sonarqube", "scrum", "backend"],
+        "start_date": "2023-03-01",
+        "end_date": "2023-11-30",
+        "academic": true
+      },
+      {
+        "name": "Web Application for Cross-Selling Management — UOL",
+        "description": "E-commerce platform focused on cross-selling, suggesting related products during browsing to increase revenue. Developed in partnership with UOL at FATEC.",
+        "url": "https://github.com/Group-NoName/NoName-Uol",
+        "tags": ["typescript", "mongodb", "nosql", "react", "java", "frontend", "backend", "ecommerce"],
+        "start_date": "2022-07-01",
+        "end_date": "2022-11-30",
+        "academic": true
+      },
+      {
+        "name": "Human Resources Management Web Application — Ionic Health",
+        "description": "HR management web application featuring employee, department, role, salary, and automated onboarding management. Developed in partnership with Ionic Health at FATEC.",
+        "url": "https://github.com/excalibur-coders/IONICRH",
+        "tags": ["typescript", "nodejs", "react", "mysql", "aws", "s3", "scrum", "frontend", "backend"],
+        "start_date": "2022-01-01",
+        "end_date": "2022-06-30",
+        "academic": true
+      },
+      {
+        "name": "Communication Platform for Fatec University",
+        "description": "Internal communication portal for FATEC-SJC developed during the pandemic, enabling the display and generation of general or profile-specific announcements (faculty, students, and administrative staff), respecting institutional hierarchies.",
+        "url": "https://github.com/Monkey-Type/API-DSM",
+        "tags": ["javascript", "css", "flask", "mysql", "python", "frontend", "backend"],
+        "start_date": "2021-08-01",
+        "end_date": "2021-11-30",
+        "academic": true
+      },
+      {
+        "name": "Automated Resume Generation Platform",
+        "description": "End-to-end platform for automated generation of personalized professional documents, built from scratch with a focus on performance and scalability. Event-driven architecture with a concurrent Go worker, multi-step asynchronous pipeline, distributed cache with Redis, PDF generation via server-side HTML/CSS rendering, and integration with external APIs. The entire cycle — from data collection to final document delivery — is orchestrated without manual intervention.",
+        "url": "https://github.com/ZeroPirata/jubilant-fishstick",
+        "tags": ["golang", "python", "postgres", "redis", "docker", "llm", "backend", "worker", "async"],
+        "start_date": "2026-04-01",
+        "end_date": "2026-04-30",
+        "academic": false
+      }
+    ],
+    "certificates": [
+      {
+        "name": "SQL (Advanced)",
+        "organization": "HackerRank",
+        "issue_date": "2025-10-01",
+        "url": "https://www.hackerrank.com/certificates/iframe/1a5a44439aba",
+        "tags": ["sql", "postgresql", "database", "advanced"]
+      },
+      {
+        "name": "SQL (Intermediate)",
+        "organization": "HackerRank",
+        "issue_date": "2025-10-01",
+        "url": "https://www.hackerrank.com/certificates/iframe/7999258663e0",
+        "tags": ["sql", "postgresql", "database", "intermediate"]
+      },
+      {
+        "name": "SQL (Basic)",
+        "organization": "HackerRank",
+        "issue_date": "2025-10-01",
+        "url": "https://www.hackerrank.com/certificates/iframe/3e7a0088f712",
+        "tags": ["sql", "postgresql", "database", "basic"]
+      },
+      {
+        "name": "Go (Basic)",
+        "organization": "HackerRank",
+        "issue_date": "2025-10-01",
+        "url": "https://www.hackerrank.com/certificates/iframe/89792e583aee",
+        "tags": ["golang", "go", "backend"]
+      }
+    ],
+    "job_filters": [
+      "golang", "go", "python", "typescript", "javascript", "c#", "java", "shell script", ".net", "entity framework",
+      "backend engineer", "software engineer", "backend developer", "mid-level developer", "senior developer",
+      "senior", "mid-level",
+      "grpc", "microservices", "distributed systems", "rest api", "rest apis", "protobuf", "graphql", "websocket", "ssl/tls",
+      "hexagonal architecture", "ports and adapters", "design patterns", "event-driven",
+      "goroutines", "concurrency", "async",
+      "postgresql", "postgres", "redis", "nosql", "sql", "query tuning", "cte", "dynamodb", "mongodb", "mysql",
+      "docker", "kubernetes", "gcp", "google cloud", "aws", "ci/cd", "nginx", "envoy",
+      "linux", "rocky linux", "load balancer", "observability", "logging", "monitoring",
+      "keycloak", "iam", "security", "authentication",
+      "fiber", "cobra", "fastapi", "flask", "spring boot", "node.js",
+      "iot", "telecom", "energy", "fintech", "queue", "sqs", "messaging", "telemetry",
+      "totvs", "protheus", "advpl", "legacy", "modernization", "erp",
+      "udp", "crc-16", "xml", "amazon s3", "amazon ec2", "firebase",
+      "pytest", "jest", "cypress", "sonarqube",
+      "react", "react native", "expo",
+      "esp32", "nlp", "swagger", "openapi",
+      "scrum", "jira", "bitbucket", "git", "english"
+    ]
+  }
+}

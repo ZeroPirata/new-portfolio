@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+      args:
+        UID: 1000
+    volumes:
+      - ..:/workspace:cached
+    ports:
+      - "8081:8080"
+    networks:
+      - portfolio-net
+    command: sleep infinity
+
+networks:
+  portfolio-net:
+    driver: bridge

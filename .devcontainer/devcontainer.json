@@ -1,0 +1,38 @@
+{
+  "name": "Portfolio Go",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+
+  "build": {
+    "args": {
+      "UID": "1000"
+    }
+  },
+
+  "workspaceFolder": "/workspace",
+  "mounts": [
+    "source=portfolio-go-bin,target=/go/bin,type=volume",
+    "source=portfolio-go-mod,target=/go/pkg/mod,type=volume",
+    "source=portfolio-go-build,target=/home/devuser/.cache/go-build,type=volume"
+  ],
+  "postCreateCommand": "bash .devcontainer/install-tools.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "tamasfe.even-better-toml",
+        "ms-azuretools.vscode-docker",
+        "eamodio.gitlens"
+      ],
+      "settings": {
+        "go.gopls": {
+          "ui.semanticTokens": true
+        },
+        "go.lintTool": "golangci-lint",
+        "go.formatTool": "goimports",
+        "go.toolsManagement.checkForUpdates": "off"
+      }
+    }
+  },
+  "remoteUser": "devuser"
+}
