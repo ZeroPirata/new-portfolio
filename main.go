@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"html/template"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"strings"
@@ -52,7 +53,7 @@ func main() {
 	s := &server{career: career, templates: tmpl}
 
 	mux := http.NewServeMux()
-	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir(staticDir))))
+	mux.Handle("/static/", http.StripPrefix("/static/", staticHandler(staticDir)))
 	mux.HandleFunc("/pt", s.handlePT)
 	mux.HandleFunc("/", s.handleEN)
 
@@ -60,7 +61,7 @@ func main() {
 	log.Printf("listening on http://localhost%s", addr)
 	srv := &http.Server{
 		Addr:         addr,
-		Handler:      securityHeaders(mux),
+		Handler:      requestLogger(securityHeaders(mux)),
 		ReadTimeout:  5 * time.Second,
 		WriteTimeout: 10 * time.Second,
 		IdleTimeout:  60 * time.Second,
@@ -82,10 +83,40 @@ func (s *server) handlePT(w http.ResponseWriter, r *http.Request) {
 
 func (s *server) render(w http.ResponseWriter, data models.PageData) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", "public, max-age=300")
 	if err := s.templates.ExecuteTemplate(w, "index.html", data); err != nil {
 		log.Printf("template error: %v", err)
 		http.Error(w, "internal error", http.StatusInternalServerError)
 	}
+}
+
+func staticHandler(dir string) http.Handler {
+	fs := http.FileServer(http.Dir(dir))
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		fs.ServeHTTP(w, r)
+	})
+}
+
+func realIP(r *http.Request) string {
+	if ip := r.Header.Get("CF-Connecting-IP"); ip != "" {
+		return ip
+	}
+	if ip := r.Header.Get("X-Real-IP"); ip != "" {
+		return ip
+	}
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		return r.RemoteAddr
+	}
+	return host
+}
+
+func requestLogger(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		log.Printf("%s %s %s", realIP(r), r.Method, r.URL.Path)
+		next.ServeHTTP(w, r)
+	})
 }
 
 func securityHeaders(next http.Handler) http.Handler {
