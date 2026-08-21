@@ -11,6 +11,8 @@ RUN apk add --no-cache \
 ARG UID=1000
 RUN adduser -D -u ${UID} devuser
 
+ENV GOBIN=/go/bin
+ENV PATH="/go/bin:${PATH}"
 ENV GOMODCACHE=/go/pkg/mod
 ENV GOCACHE=/home/devuser/.cache/go-build
 
