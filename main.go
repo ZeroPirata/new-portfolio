@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"flag"
 	"fmt"
 	"html/template"
 	"log"
@@ -19,6 +20,13 @@ const (
 	careerJSONPath    = "career.json"
 	templatesGlob     = "templates/*.html"
 	staticDir         = "static"
+
+	// Shared by the Go server and the static build's _headers file.
+	contentSecurityPolicy = "default-src 'self'; " +
+		"style-src 'self' https://fonts.googleapis.com; " +
+		"font-src https://fonts.gstatic.com; " +
+		"img-src 'self' https://media.licdn.com; " +
+		"script-src 'self'"
 )
 
 func listenAddr() string {
@@ -34,6 +42,9 @@ type server struct {
 }
 
 func main() {
+	buildDir := flag.String("build", "", "generate the static site into this directory and exit (Cloudflare Pages)")
+	flag.Parse()
+
 	raw, err := os.ReadFile(careerJSONPath)
 	if err != nil {
 		log.Fatalf("read %s: %v", careerJSONPath, err)
@@ -51,6 +62,14 @@ func main() {
 	}
 
 	s := &server{career: career, templates: tmpl}
+
+	if *buildDir != "" {
+		if err := buildStatic(s, *buildDir); err != nil {
+			log.Fatalf("build: %v", err)
+		}
+		log.Printf("static site written to %s", *buildDir)
+		return
+	}
 
 	mux := http.NewServeMux()
 	mux.Handle("/static/", http.StripPrefix("/static/", staticHandler(staticDir)))
@@ -124,12 +143,7 @@ func securityHeaders(next http.Handler) http.Handler {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("X-Frame-Options", "DENY")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
-		w.Header().Set("Content-Security-Policy",
-			"default-src 'self'; "+
-				"style-src 'self' https://fonts.googleapis.com; "+
-				"font-src https://fonts.gstatic.com; "+
-				"img-src 'self' https://media.licdn.com; "+
-				"script-src 'self'")
+		w.Header().Set("Content-Security-Policy", contentSecurityPolicy)
 		next.ServeHTTP(w, r)
 	})
 }
