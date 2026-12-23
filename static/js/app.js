@@ -25,18 +25,47 @@
     photoTimer = setTimeout(sharpen, 130, blocks * 2);
   }
 
-  // A corrupted packet leaves rows of the photo out of place
-  function tear() {
-    const band = SIZE / 20;
+  // Each corrupted byte damages more of the photo. The order of the damage is drawn
+  // once per packet, so what is already broken stays broken as more bytes go
+  const GRID = 20;
+  let damage;
+  function drawDamage() {
+    const cell = () => ({
+      at: Math.random(), from: [between(0, GRID - 1), between(0, GRID - 1)], kind: Math.random(),
+    });
+    damage = {
+      rows: Array.from({ length: GRID }, () => ({ at: Math.random(), shift: pick([-1, 1]) * between(2, 9) })),
+      cells: Array.from({ length: GRID * GRID }, cell),
+    };
+  }
+
+  function tear(share) { // share of corrupted bytes, 0 to 1
+    const size = SIZE / GRID;
+    const k = photo.naturalWidth / SIZE;
+    ctx.imageSmoothingEnabled = true;
     ctx.drawImage(photo, 0, 0, SIZE, SIZE);
-    for (let y = 0; y < SIZE; y += band) {
-      if (Math.random() > .4) continue;
-      const shift = between(-3, 3) * band;
-      const k = photo.naturalWidth / SIZE;
+
+    damage.rows.forEach((row, y) => {
+      if (row.at > .15 + share) return;
+      const shift = Math.round(row.shift * (.4 + share)) * size;
       // drawn twice so the row wraps around
       for (const x of [shift, shift - Math.sign(shift) * SIZE])
-        ctx.drawImage(photo, 0, y * k, SIZE * k, band * k, x, y, SIZE, band);
-    }
+        ctx.drawImage(photo, 0, y * size * k, SIZE * k, size * k, x, y * size, SIZE, size);
+    });
+
+    damage.cells.forEach((c, i) => {
+      if (c.at > share * .9) return;
+      const x = (i % GRID) * size, y = Math.floor(i / GRID) * size;
+      const [fx, fy] = c.from.map(n => n * size * k);
+      if (c.kind < .2) { // never arrived
+        ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--panel');
+        ctx.fillRect(x, y, size, size);
+      } else if (c.kind < .6) { // only one color arrived
+        ctx.drawImage(photo, fx, fy, 1, 1, x, y, size, size);
+      } else { // arrived in the wrong place
+        ctx.drawImage(photo, fx, fy, size * k, size * k, x, y, size, size);
+      }
+    });
     canvas.hidden = false;
   }
 
@@ -44,7 +73,8 @@
     if (!photo.complete) { photo.addEventListener('load', () => showPhoto(ok), { once: true }); return; }
     if (!photo.naturalWidth) return;
     clearTimeout(photoTimer);
-    if (ok) sharpen(); else tear();
+    if (ok) sharpen();
+    else tear(received.filter((byte, i) => byte !== original[i]).length / received.length);
   }
 
   const between = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
@@ -100,6 +130,7 @@
     message = pick(messages.filter(m => m !== message)); // never the same kind twice in a row
     original = [...message()].map(c => c.charCodeAt(0));
     received = [...original];
+    drawDamage();
     sent = crc16(original);
     crcCells[0].firstChild.textContent = hex(sent & 0xFF, 2);
     crcCells[1].firstChild.textContent = hex(sent >> 8, 2);
