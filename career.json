@@ -119,6 +119,7 @@
       },
       {
         "nome": "Caderneta",
+        "sprite": "7FC15DC15DC17F00",
         "descricao": "Meu sistema de finanças pessoais e investimentos, feito em Go. É de uso particular, sem acesso público.",
         "url": "",
         "tags": ["Go", "PostgreSQL", "Redis"],
@@ -138,6 +139,7 @@
       },
       {
         "nome": "DataBoost (Dom Rock)",
+        "sprite": "03031B1B1BDBDBDB",
         "descricao": "Dashboards para explorar avaliações de produtos, com os textos processados por técnicas de linguagem natural.",
         "url": "https://github.com/TheAchieversDSM/API-2024.1",
         "tags": ["Python", "TypeScript", "NLP"],
@@ -147,6 +149,7 @@
       },
       {
         "nome": "Gerenciador de tarefas (Oracle)",
+        "sprite": "FF818387CDF9B1FF",
         "descricao": "App mobile de tarefas com priorização e painéis de resultado.",
         "url": "https://github.com/TheAchieversDSM/API-2023.2",
         "tags": ["React Native", "TypeScript", "Firebase"],
@@ -156,6 +159,7 @@
       },
       {
         "nome": "Estações meteorológicas (Tecsus)",
+        "sprite": "99423CBDBD3C4299",
         "descricao": "Aplicação web para estações meteorológicas de baixo custo: um ESP32 coleta os dados e o sistema mostra painéis e dispara alertas.",
         "url": "https://github.com/TheAchieversDSM/API-2023.1",
         "tags": ["TypeScript", "Node.js", "React", "ESP32", "AWS", "Docker"],
@@ -165,6 +169,7 @@
       },
       {
         "nome": "Cross-selling (UOL)",
+        "sprite": "C07F557F7E407F22",
         "descricao": "E-commerce que sugere produtos relacionados durante a navegação.",
         "url": "https://github.com/Group-NoName/NoName-Uol",
         "tags": ["TypeScript", "Java", "React", "MongoDB"],
@@ -174,6 +179,7 @@
       },
       {
         "nome": "Gestão de RH (Ionic Health)",
+        "sprite": "3C3C3C187EFFFFDB",
         "descricao": "Sistema web de colaboradores, cargos e salários, com onboarding automatizado.",
         "url": "https://github.com/excalibur-coders/IONICRH",
         "tags": ["TypeScript", "Node.js", "React", "MySQL", "AWS"],
@@ -436,6 +442,7 @@
       },
       {
         "name": "Caderneta",
+        "sprite": "7FC15DC15DC17F00",
         "description": "My personal finance and investment system, built in Go. Private use, with no public access.",
         "url": "",
         "tags": ["Go", "PostgreSQL", "Redis"],
@@ -455,6 +462,7 @@
       },
       {
         "name": "DataBoost (Dom Rock)",
+        "sprite": "03031B1B1BDBDBDB",
         "description": "Dashboards for exploring product reviews, with the text processed using NLP techniques.",
         "url": "https://github.com/TheAchieversDSM/API-2024.1",
         "tags": ["Python", "TypeScript", "NLP"],
@@ -464,6 +472,7 @@
       },
       {
         "name": "Task manager (Oracle)",
+        "sprite": "FF818387CDF9B1FF",
         "description": "Mobile task app with prioritization and results dashboards.",
         "url": "https://github.com/TheAchieversDSM/API-2023.2",
         "tags": ["React Native", "TypeScript", "Firebase"],
@@ -473,6 +482,7 @@
       },
       {
         "name": "Weather stations (Tecsus)",
+        "sprite": "99423CBDBD3C4299",
         "description": "Web app for low-cost weather stations: an ESP32 collects the data, and the system shows dashboards and sends alerts.",
         "url": "https://github.com/TheAchieversDSM/API-2023.1",
         "tags": ["TypeScript", "Node.js", "React", "ESP32", "AWS", "Docker"],
@@ -482,6 +492,7 @@
       },
       {
         "name": "Cross-selling (UOL)",
+        "sprite": "C07F557F7E407F22",
         "description": "E-commerce site that suggests related products while you browse.",
         "url": "https://github.com/Group-NoName/NoName-Uol",
         "tags": ["TypeScript", "Java", "React", "MongoDB"],
@@ -491,6 +502,7 @@
       },
       {
         "name": "HR management (Ionic Health)",
+        "sprite": "3C3C3C187EFFFFDB",
         "description": "Web system for employees, roles and salaries, with automated onboarding.",
         "url": "https://github.com/excalibur-coders/IONICRH",
         "tags": ["TypeScript", "Node.js", "React", "MySQL", "AWS"],

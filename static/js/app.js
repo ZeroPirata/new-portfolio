@@ -70,3 +70,17 @@
   render();
   box.hidden = false;
 }
+
+// Project inventory: the selected slot shows its sheet. Without this script
+// every sheet stays visible. Radio inputs give the arrow keys for free.
+{
+  const inventory = document.getElementById('inventory');
+  if (inventory) {
+    const slots = [...inventory.querySelectorAll('input')];
+    const sheets = [...inventory.querySelectorAll('article')];
+    const show = () => slots.forEach((slot, i) => sheets[i].classList.toggle('open', slot.checked));
+    inventory.addEventListener('change', show);
+    inventory.classList.add('ready');
+    show();
+  }
+}

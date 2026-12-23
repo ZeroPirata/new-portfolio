@@ -115,12 +115,37 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .featured article > * + * { margin-top: .75rem; }
 .featured h3 { font-size: clamp(3.5rem, 8vw, 6.5rem); font-weight: 900; line-height: .9; }
 
-.others-title { margin-top: clamp(2.5rem, 5vw, 4rem); margin-bottom: .75rem; }
-.others { list-style: none; }
-.others li { display: grid; grid-template-columns: 3.5rem 1fr 2.2fr; gap: .25rem 1.5rem; padding-block: .8rem; border-top: 1px solid #45423a; }
-.others b { font-weight: 650; }
-.others p { line-height: 1.4; }
-.projects summary { padding-block: .8rem; border-top: 1px solid #45423a; font-weight: 650; cursor: pointer; }
+/* Inventory: one slot per project, the selected one shows its sheet */
+.inventory-title { margin-top: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+.inventory { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem var(--gap); align-items: start; }
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 2px; background: #57534a; }
+.slot {
+  position: relative;
+  display: grid; justify-items: center; align-content: center; gap: .6rem;
+  min-height: 9rem; padding: .75rem .5rem;
+  background: var(--ink); cursor: pointer;
+  font-size: 1rem; line-height: 1.15; text-align: center;
+}
+.slot.empty { cursor: default; background: #211f18; }
+.slot input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.slot svg { width: 3.5rem; height: 3.5rem; fill: currentColor; shape-rendering: crispEdges; }
+.slot:not(.empty):hover { background: #35322a; }
+.slot:has(:checked), .slot:has(:checked):hover { background: var(--yellow); color: var(--ink); font-weight: 650; }
+.slot:has(:checked) svg { animation: hop .3s steps(2, jump-none); }
+.slot:has(:focus-visible) { outline: 3px solid var(--white); outline-offset: 2px; z-index: 1; }
+@keyframes hop { 50% { transform: translateY(-.4rem); } }
+
+.sheets { display: grid; gap: 2rem; }
+.ready .sheets { position: sticky; top: 1.5rem; }
+.sheets h4 { font-family: var(--plate); font-size: 2.5rem; font-weight: 800; line-height: 1; }
+.sheets article > * + * { margin-top: .6rem; }
+/* All sheets share one cell, so the page does not jump when switching */
+.ready .sheets > * { grid-area: 1 / 1; visibility: hidden; }
+.ready .sheets > .open { visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slot:has(:checked) svg { animation: none; }
+}
 
 /* Skills and education */
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem var(--gap); }
@@ -144,10 +169,13 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
   .packet-bytes { grid-template-columns: repeat(9, 1fr); }
 }
 @media (max-width: 46rem) {
-  .others li { grid-template-columns: 3rem 1fr; }
-  .others div { grid-column: 2; }
+  .slots { grid-template-columns: repeat(3, 1fr); }
+  .ready .sheets { position: static; }
+  .slot { min-height: 7.5rem; font-size: .95rem; }
+  .slot svg { width: 2.75rem; height: 2.75rem; }
+  .slot.empty { display: none; }
   .nav { gap: 0 1rem; font-size: 1rem; }
-  .job, .featured, .facts { grid-template-columns: 1fr; }
+  .job, .featured, .inventory, .facts { grid-template-columns: 1fr; }
   .intro { grid-template-columns: 1fr; }
   h1 { font-size: clamp(3.9rem, 22vw, 9rem); }
   .photo { grid-column: 1; grid-row: auto; width: min(60%, 15rem); }

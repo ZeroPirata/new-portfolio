@@ -28,8 +28,8 @@ type PageData struct {
 	SkillCategories  []string
 	SkillGroups      map[string][]Skill
 	FeaturedProjects []Project
-	OtherProjects    []Project // compact list
-	OlderProjects    []Project // same list, collapsed
+	OtherProjects    []Project  // the inventory
+	EmptySlots       []struct{} // fill the last row of the inventory
 	Certificates     []Certificate
 }
 
@@ -65,6 +65,7 @@ type Project struct {
 	StartDate   string // ISO — used for sorting only
 	Academic    bool
 	Featured    bool
+	Icon        string // SVG path on an 8x8 grid
 }
 
 type Certificate struct {
@@ -147,10 +148,11 @@ func buildEN(c Career, localProfileImage string) PageData {
 			StartDate:   p.StartDate,
 			Academic:    p.Academic,
 			Featured:    p.Featured,
+			Icon:        spritePath(p.Sprite, p.Name),
 		})
 	}
 
-	featured, others, older := splitProjects(projs)
+	featured, others := splitProjects(projs)
 
 	var certs []Certificate
 	for _, cert := range en.Certificates {
@@ -179,7 +181,7 @@ func buildEN(c Career, localProfileImage string) PageData {
 		SkillGroups:      groups,
 		FeaturedProjects: featured,
 		OtherProjects:    others,
-		OlderProjects:    older,
+		EmptySlots:       emptySlots(len(others)),
 		Certificates:     certs,
 	}
 }
@@ -246,10 +248,11 @@ func buildPT(c Career, localProfileImage string) PageData {
 			StartDate:   p.DataInicio,
 			Academic:    p.Academico,
 			Featured:    p.Destaque,
+			Icon:        spritePath(p.Sprite, p.Nome),
 		})
 	}
 
-	featured, others, older := splitProjects(projs)
+	featured, others := splitProjects(projs)
 
 	var certs []Certificate
 	for _, cert := range pt.Certificados {
@@ -278,7 +281,7 @@ func buildPT(c Career, localProfileImage string) PageData {
 		SkillGroups:      groups,
 		FeaturedProjects: featured,
 		OtherProjects:    others,
-		OlderProjects:    older,
+		EmptySlots:       emptySlots(len(others)),
 		Certificates:     certs,
 	}
 }
@@ -326,13 +329,16 @@ func levelPercent(level string) int {
 	}
 }
 
-// projectsVisible is how many non-featured projects show before the rest is
-// collapsed, so the page keeps its length as projects are added.
-const projectsVisible = 4
+// inventoryColumns matches the .slots grid in style.css.
+const inventoryColumns = 4
 
-// splitProjects separates featured projects from the compact list, keeping the
+func emptySlots(filled int) []struct{} {
+	return make([]struct{}, (inventoryColumns-filled%inventoryColumns)%inventoryColumns)
+}
+
+// splitProjects separates featured projects from the inventory, keeping the
 // date order. Among the featured, the ones with public code come first.
-func splitProjects(all []Project) (featured, others, older []Project) {
+func splitProjects(all []Project) (featured, others []Project) {
 	for _, p := range all {
 		if p.Featured {
 			featured = append(featured, p)
@@ -343,10 +349,7 @@ func splitProjects(all []Project) (featured, others, older []Project) {
 	sort.SliceStable(featured, func(i, j int) bool {
 		return featured[i].HasCode() && !featured[j].HasCode()
 	})
-	if len(others) > projectsVisible {
-		others, older = others[:projectsVisible], others[projectsVisible:]
-	}
-	return featured, others, older
+	return featured, others
 }
 
 // HasCode reports whether the project's URL is its source code.
