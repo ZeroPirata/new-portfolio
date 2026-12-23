@@ -154,8 +154,20 @@ func templateFuncs() template.FuncMap {
 	return template.FuncMap{
 		"safeURL": func(s string) template.URL { return template.URL(s) },
 		"asset":   assetURL,
+		"photo":   photoURL,
 		"join":    strings.Join,
 	}
+}
+
+// photoURL versions the local photo like any other asset, so replacing the file is
+// enough to change it for everyone. The external fallback is used as is.
+func photoURL(src string) (template.URL, error) {
+	path, local := strings.CutPrefix(src, "/static/")
+	if !local {
+		return template.URL(src), nil
+	}
+	url, err := assetURL(path)
+	return template.URL(url), err
 }
 
 // assetURL adds a content hash to a static file's URL, so a new deploy is not
