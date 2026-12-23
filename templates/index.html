@@ -77,7 +77,7 @@
             <h3>{{.Name}}</h3>
             <p>{{.Description}}</p>
             <p class="quiet">{{join .Tags ", "}}</p>
-            {{if .URL}}<p><a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
+            {{if .URL}}<p class="links">{{if .Site}}<a href="{{safeURL .Site}}">{{$.T.Site}}</a>{{end}}<a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
           </article>
           {{end}}
         </div>
@@ -101,7 +101,7 @@
               <h4>{{.Name}}</h4>
               <p>{{.Description}}</p>
               <p class="quiet">{{if .Academic}}{{$.T.College}}, {{end}}{{.Year}}. {{join .Tags ", "}}</p>
-              {{if .URL}}<p><a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
+              {{if .URL}}<p class="links">{{if .Site}}<a href="{{safeURL .Site}}">{{$.T.Site}}</a>{{end}}<a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
             </article>
             {{end}}
           </div>

@@ -111,6 +111,7 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .projects .quiet { color: #bdbab1; }
 .projects :focus-visible { outline-color: var(--yellow); }
 .projects a { text-decoration-color: var(--yellow); }
+.links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem var(--gap); margin-top: 2rem; }
 .featured article > * + * { margin-top: .75rem; }
 .featured h3 { font-size: clamp(3.5rem, 8vw, 6.5rem); font-weight: 900; line-height: .9; }
