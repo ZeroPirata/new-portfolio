@@ -30,7 +30,10 @@
 
     <div class="intro wrap">
       <h1>{{.FullName}}</h1>
-      <img class="photo" src="{{safeURL .ProfileImage}}" alt="" width="400" height="400" />
+      <div class="photo">
+        <img src="{{safeURL .ProfileImage}}" alt="" width="400" height="400" />
+        <canvas width="400" height="400" aria-hidden="true" hidden></canvas>
+      </div>
       <div class="intro-text">
         <p class="role">{{.T.Role}}</p>
         {{if .Location}}<p class="location">{{.Location}}</p>{{end}}
