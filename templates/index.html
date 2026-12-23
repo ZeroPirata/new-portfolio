@@ -96,7 +96,7 @@
             <label class="slot">
               <input type="radio" name="slot" value="{{$i}}"{{if not $i}} checked{{end}} />
               <svg viewBox="0 0 8 8" aria-hidden="true"><path d="{{.Icon}}" /></svg>
-              <span>{{.Name}}{{if .Partner}} <small>{{.Partner}}</small>{{end}}</span>
+              <span>{{.Name}}</span>
             </label>
             {{end}}
             {{range .EmptySlots}}<div class="slot empty"></div>{{end}}

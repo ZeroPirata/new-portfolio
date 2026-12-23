@@ -124,12 +124,10 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .slot {
   position: relative;
   display: grid; justify-items: center; align-content: start; gap: .6rem;
-  min-height: 9.5rem; padding: 1.1rem .5rem .75rem;
+  min-height: 8.75rem; padding: 1.1rem .5rem .75rem;
   background: var(--ink); cursor: pointer;
   font-size: 1rem; line-height: 1.15; text-align: center;
 }
-.slot small { display: block; margin-top: .2rem; font-size: .95rem; font-weight: 400; color: #bdbab1; }
-.slot:has(:checked) small { color: inherit; }
 .slot.empty { cursor: default; background: #211f18; }
 .slot input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .slot svg { width: 3.5rem; height: 3.5rem; fill: currentColor; shape-rendering: crispEdges; }
@@ -176,7 +174,7 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 @media (max-width: 46rem) {
   .slots { grid-template-columns: repeat(3, 1fr); }
   .ready .sheets { position: static; }
-  .slot { min-height: 8.5rem; padding-inline: .25rem; font-size: .95rem; }
+  .slot { min-height: 7.5rem; padding-inline: .25rem; font-size: .95rem; }
   .slot svg { width: 2.75rem; height: 2.75rem; }
   .slot.empty { display: none; }
   .nav { gap: 0 1rem; font-size: 1rem; }
