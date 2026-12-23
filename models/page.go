@@ -137,7 +137,7 @@ func buildEN(c Career, localProfileImage string) PageData {
 			Description: p.Description,
 			URL:         p.URL,
 			Tags:        p.Tags,
-			Period:      formatPeriod(p.StartDate, p.EndDate, ""),
+			Period:      formatPeriod(p.StartDate, p.EndDate, "Present"),
 			StartDate:   p.StartDate,
 			Academic:    p.Academic,
 		})
@@ -229,7 +229,7 @@ func buildPT(c Career, localProfileImage string) PageData {
 			Description: p.Descricao,
 			URL:         p.URL,
 			Tags:        p.Tags,
-			Period:      formatPeriod(p.DataInicio, p.DataFim, ""),
+			Period:      formatPeriod(p.DataInicio, p.DataFim, "Presente"),
 			StartDate:   p.DataInicio,
 			Academic:    p.Academico,
 		})

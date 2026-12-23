@@ -108,7 +108,7 @@
     <p class="section-empty-msg" id="proj-empty">No projects match this filter.</p>
     <div class="projects-list">
       {{range .Projects}}
-      <a class="project-row" href="{{safeURL .URL}}" target="_blank" rel="noopener" data-tags="{{tagStr .Tags}}">
+      {{if .URL}}<a class="project-row" href="{{safeURL .URL}}" target="_blank" rel="noopener" data-tags="{{tagStr .Tags}}">{{else}}<div class="project-row" data-tags="{{tagStr .Tags}}">{{end}}
         <div class="project-row-main">
           <h3 class="project-name">{{.Name}}</h3>
           <p class="project-desc">{{.Description}}</p>
@@ -119,9 +119,9 @@
         <div class="project-row-meta">
           <span class="mono project-period">{{.Period}}</span>
           {{if .Academic}}<span class="badge-academic">Academic</span>{{end}}
-          <span class="project-arrow">↗</span>
+          {{if .URL}}<span class="project-arrow">↗</span>{{end}}
         </div>
-      </a>
+      {{if .URL}}</a>{{else}}</div>{{end}}
       {{end}}
     </div>
   </section>
