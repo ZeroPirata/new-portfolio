@@ -6,7 +6,8 @@
   },
   "ptbr": {
     "perfil": {
-      "sobre": "Sou desenvolvedor backend e trabalho principalmente com Go. Hoje, na liax Tech, passo para microsserviços regras de cálculo do setor de energia que viviam dentro do TOTVS Protheus. Antes disso trabalhei com telecom, processando dados de rede de dispositivos IoT, e com telemetria em Python, recebendo pacotes UDP direto dos equipamentos. Fora do trabalho, desenvolvo e mantenho no ar meus próprios sistemas."
+      "sobre": "Sou desenvolvedor backend e trabalho principalmente com Go. Hoje, na liax Tech, passo para microsserviços regras de cálculo do setor de energia que viviam dentro do TOTVS Protheus. Antes disso trabalhei com telecom, processando dados de rede de dispositivos IoT, e com telemetria em Python, recebendo pacotes UDP direto dos equipamentos. Fora do trabalho, desenvolvo e mantenho no ar meus próprios sistemas.",
+      "local": "São José dos Campos, remoto ou híbrido"
     },
     "links": {
       "linkedin": "https://www.linkedin.com/in/gsbicho/",
@@ -201,13 +202,6 @@
         "data_emissao": "2025-10-01",
         "url": "https://www.hackerrank.com/certificates/iframe/1a5a44439aba",
         "tags": ["sql", "postgresql", "database", "advanced"]
-      },
-      {
-        "nome": "Go (Basic)",
-        "organizacao": "HackerRank",
-        "data_emissao": "2025-10-01",
-        "url": "https://www.hackerrank.com/certificates/iframe/89792e583aee",
-        "tags": ["golang", "go", "backend"]
       }
     ],
     "filtros_vaga": [
@@ -335,7 +329,8 @@
   },
   "en": {
     "profile": {
-      "about": "I'm a backend developer working mostly in Go. At liax Tech I move energy-sector calculation rules out of TOTVS Protheus and into microservices. Before that I worked in telecom, processing network data from IoT devices, and in telemetry with Python, receiving UDP packets straight from the hardware. Outside work, I build and run my own systems in production."
+      "about": "I'm a backend developer working mostly in Go. At liax Tech I move energy-sector calculation rules out of TOTVS Protheus and into microservices. Before that I worked in telecom, processing network data from IoT devices, and in telemetry with Python, receiving UDP packets straight from the hardware. Outside work, I build and run my own systems in production.",
+      "location": "São José dos Campos, Brazil. Remote or hybrid"
     },
     "links": {
       "linkedin": "https://www.linkedin.com/in/gsbicho/",
@@ -530,13 +525,6 @@
         "issue_date": "2025-10-01",
         "url": "https://www.hackerrank.com/certificates/iframe/1a5a44439aba",
         "tags": ["sql", "postgresql", "database", "advanced"]
-      },
-      {
-        "name": "Go (Basic)",
-        "organization": "HackerRank",
-        "issue_date": "2025-10-01",
-        "url": "https://www.hackerrank.com/certificates/iframe/89792e583aee",
-        "tags": ["golang", "go", "backend"]
       }
     ],
     "job_filters": [

@@ -20,6 +20,7 @@ type PageData struct {
 	Phone            string
 	Email            string
 	About            string
+	Location         string
 	LinkedIn         string
 	GitHub           string
 	Portfolio        string
@@ -176,6 +177,7 @@ func buildEN(c Career, localProfileImage string) PageData {
 		Phone:            c.Contact.Phone,
 		Email:            c.Contact.Email,
 		About:            en.Profile.About,
+		Location:         en.Profile.Location,
 		LinkedIn:         en.Links.LinkedIn,
 		GitHub:           en.Links.GitHub,
 		Portfolio:        en.Links.Portfolio,
@@ -278,6 +280,7 @@ func buildPT(c Career, localProfileImage string) PageData {
 		Phone:            c.Contact.Phone,
 		Email:            c.Contact.Email,
 		About:            pt.Perfil.Sobre,
+		Location:         pt.Perfil.Local,
 		LinkedIn:         pt.Links.LinkedIn,
 		GitHub:           pt.Links.GitHub,
 		Portfolio:        pt.Links.Portfolio,

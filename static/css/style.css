@@ -66,7 +66,8 @@ a:hover { text-decoration-thickness: 4px; }
 h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8; letter-spacing: -.01em; }
 .photo { display: block; width: 100%; height: auto; grid-column: 2; grid-row: 1 / span 2; align-self: end; }
 .intro-text { max-width: 41rem; }
-.role { font-family: var(--plate); font-size: 2rem; font-weight: 750; line-height: 1.1; margin-bottom: .5rem; }
+.role { font-family: var(--plate); font-size: 2rem; font-weight: 750; line-height: 1.1; }
+.location { font-weight: 650; margin-bottom: .75rem; }
 .about { font-size: 1.2rem; }
 .reach { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1.25rem; font-size: 1.2rem; font-weight: 650; }
 

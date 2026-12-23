@@ -9,7 +9,11 @@
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="{{.FullName}}, {{.T.Role}}" />
   <meta property="og:description" content="{{.About}}" />
-  <meta property="og:image" content="{{.Portfolio}}/static/images/profile.jpg" />
+  <meta property="og:image" content="{{.Portfolio}}/static/images/share-{{.Lang}}.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="{{.Portfolio}}{{if eq .Lang "pt"}}/pt{{else}}/{{end}}" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="alternate" hreflang="en" href="{{.Portfolio}}/" />
   <link rel="alternate" hreflang="pt-BR" href="{{.Portfolio}}/pt" />
   <link rel="preload" href="/static/fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin />
@@ -29,6 +33,7 @@
       <img class="photo" src="{{safeURL .ProfileImage}}" alt="" width="400" height="400" />
       <div class="intro-text">
         <p class="role">{{.T.Role}}</p>
+        {{if .Location}}<p class="location">{{.Location}}</p>{{end}}
         <p class="about">{{.About}}</p>
         <ul class="reach">
           <li><a href="mailto:{{.Email}}">{{.Email}}</a></li>

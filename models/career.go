@@ -37,6 +37,7 @@ type LanguagePTBR struct {
 
 type ProfilePTBR struct {
 	Sobre string `json:"sobre"`
+	Local string `json:"local"`
 }
 
 type EducationPTBR struct {
@@ -102,7 +103,8 @@ type LanguageEN struct {
 }
 
 type ProfileEN struct {
-	About string `json:"about"`
+	About    string `json:"about"`
+	Location string `json:"location"`
 }
 
 type EducationEN struct {
