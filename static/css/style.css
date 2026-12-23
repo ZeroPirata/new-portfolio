@@ -64,16 +64,7 @@ a:hover { text-decoration-thickness: 4px; }
   padding-block: clamp(1rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.5rem);
 }
 h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8; letter-spacing: -.01em; }
-.board { position: relative; grid-column: 2; grid-row: 1 / span 2; align-self: end; }
-.board svg { display: block; width: 100%; height: auto; }
-/* 240x240 screen inside the 320x452 board */
-.board img { position: absolute; left: 12.5%; top: 31.416%; width: 75%; height: auto; }
-.board-chip { font: 800 34px var(--plate); fill: #4a4f52; }
-.board-label { font: 650 13px 'Sofia Sans', sans-serif; fill: #eef1f2; }
-.board-led { fill: var(--yellow); }
-.packet-dropped .board-led { fill: #e5342b; }
-.board-led.blink { animation: blink .4s steps(2, jump-none); }
-@keyframes blink { 50% { opacity: 0; } }
+.photo { display: block; width: 100%; height: auto; grid-column: 2; grid-row: 1 / span 2; align-self: end; }
 .intro-text { max-width: 41rem; }
 .role { font-family: var(--plate); font-size: 2rem; font-weight: 750; line-height: 1.1; }
 .location { font-weight: 650; margin-bottom: .75rem; }
@@ -100,6 +91,20 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .packet-bytes button[aria-pressed="true"]:focus-visible { outline-color: var(--yellow); }
 .packet-bytes div { background: var(--yellow); }
 .dropped .packet-bytes div b { text-decoration: line-through; text-decoration-thickness: 3px; }
+
+/* The way of the packet: device, backend, queue. It ends at the CRC check when dropped */
+.route { list-style: none; display: grid; grid-template-columns: repeat(5, auto); justify-content: stretch; margin-top: 1.5rem; }
+.route li { position: relative; padding: 1.1rem 1rem 0 0; font-weight: 650; line-height: 1.3; }
+.route li::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: 10px; height: 10px; background: var(--ink); }
+.route li:not(:last-child)::after { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 2px; background: var(--ink); transform-origin: left top; }
+.dropped .route li:nth-child(n + 4) { color: #6b675d; font-weight: 400; }
+.dropped .route li:nth-child(n + 4)::before { background: #b4b8ba; }
+.dropped .route li:nth-child(n + 3)::after { background: #b4b8ba; }
+.sending .route li::after { animation: travel .15s linear backwards; }
+.sending .route li:nth-child(2)::after { animation-delay: .15s; }
+.sending .route li:nth-child(3)::after { animation-delay: .3s; }
+.sending .route li:nth-child(4)::after { animation-delay: .45s; }
+@keyframes travel { from { transform: scale(0, 1); } }
 
 .packet-result { padding-top: .75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; min-height: 4rem; }
 .packet-result p { font-size: 1.2rem; font-weight: 650; }
@@ -157,7 +162,7 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .ready .sheets > .open { visibility: visible; }
 
 @media (prefers-reduced-motion: reduce) {
-  .slot:has(:checked) svg, .board-led.blink { animation: none; }
+  .slot:has(:checked) svg, .sending .route li::after { animation: none; }
 }
 
 /* Skills and education */
@@ -191,7 +196,12 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
   .job, .featured, .inventory, .facts { grid-template-columns: 1fr; }
   .intro { grid-template-columns: 1fr; }
   h1 { font-size: clamp(3.9rem, 22vw, 9rem); }
-  .board { grid-column: 1; grid-row: auto; width: min(62%, 15rem); }
+  .photo { grid-column: 1; grid-row: auto; width: min(60%, 15rem); }
   .packet-bytes { grid-template-columns: repeat(6, 1fr); }
+  .route { grid-template-columns: 1fr; }
+  .route li { padding: 0 0 .6rem 1.5rem; }
+  .route li::before { top: .4rem; }
+  .route li:not(:last-child)::after { left: 4px; right: auto; top: .6rem; width: 2px; height: 100%; }
+  @keyframes travel { from { transform: scale(1, 0); } }
   .packet-bytes > * { min-height: 4rem; }
 }

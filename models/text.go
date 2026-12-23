@@ -24,6 +24,7 @@ type Text struct {
 	PacketRestore string
 	PacketNext    string
 	PacketByte    string
+	PacketRoute   [5]string // from the device to the queue; the CRC check is the third stop
 }
 
 var texts = map[string]Text{
@@ -49,6 +50,7 @@ var texts = map[string]Text{
 		PacketRestore: "Restore packet",
 		PacketNext:    "Receive another",
 		PacketByte:    "Byte",
+		PacketRoute:   [5]string{"ESP32", "Backend, over UDP", "CRC-16 check", "Parser", "SQS queue"},
 	},
 	"pt": {
 		HTMLLang:     "pt-BR",
@@ -72,5 +74,6 @@ var texts = map[string]Text{
 		PacketRestore: "Restaurar pacote",
 		PacketNext:    "Receber outro",
 		PacketByte:    "Byte",
+		PacketRoute:   [5]string{"ESP32", "Backend, por UDP", "Confere o CRC-16", "Parser", "Fila SQS"},
 	},
 }

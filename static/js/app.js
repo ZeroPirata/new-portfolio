@@ -7,7 +7,6 @@
   const restore = document.getElementById('packet-restore');
 
   const next = document.getElementById('packet-next');
-  const led = document.querySelector('.board-led');
 
   const between = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
   const oneDecimal = (min, max) => (between(min * 10, max * 10) / 10).toFixed(1);
@@ -79,10 +78,10 @@
     const got = crc16(received);
     const ok = got === sent;
     box.classList.toggle('dropped', !ok);
-    document.body.classList.toggle('packet-dropped', !ok);
-    led.classList.remove('blink');
-    led.getBBox(); // forces a reflow, so the animation starts again
-    led.classList.add('blink');
+    // Replays the trip from the device to the queue
+    box.classList.remove('sending');
+    box.getBoundingClientRect();
+    box.classList.add('sending');
     statusEl.textContent = ok
       ? box.dataset.ok
       : box.dataset.bad.replace('{sent}', hex(sent, 4)).replace('{got}', hex(got, 4));
