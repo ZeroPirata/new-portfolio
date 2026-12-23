@@ -30,7 +30,10 @@
 
     <div class="intro wrap">
       <h1>{{.FullName}}</h1>
-      <img class="photo" src="{{safeURL .ProfileImage}}" alt="" width="400" height="400" />
+      <div class="photo">
+        <img src="{{safeURL .ProfileImage}}" alt="" width="400" height="400" />
+        <canvas width="400" height="400" aria-hidden="true" hidden></canvas>
+      </div>
       <div class="intro-text">
         <p class="role">{{.T.Role}}</p>
         {{if .Location}}<p class="location">{{.Location}}</p>{{end}}
@@ -49,6 +52,10 @@
       data-ok="{{.T.PacketOK}}" data-bad="{{.T.PacketBad}}" data-byte="{{.T.PacketByte}}">
       <p class="packet-intro">{{.T.PacketIntro}}</p>
       <div class="packet-bytes" id="packet-bytes"></div>
+      <ol class="route">
+        {{range .T.PacketRoute}}<li>{{.}}</li>
+        {{end}}
+      </ol>
       <div class="packet-result">
         <p id="packet-status" role="status"></p>
         <button type="button" id="packet-next">{{.T.PacketNext}}</button>

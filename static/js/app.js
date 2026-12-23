@@ -7,6 +7,45 @@
   const restore = document.getElementById('packet-restore');
 
   const next = document.getElementById('packet-next');
+  const photo = document.querySelector('.photo img');
+  const canvas = document.querySelector('.photo canvas');
+  const ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const SIZE = canvas.width;
+  let photoTimer;
+
+  // The photo arrives with the packet: coarse pixels first, then sharp
+  function sharpen(blocks = 10) {
+    if (blocks > 80 || still.matches) { canvas.hidden = true; return; }
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(photo, 0, 0, blocks, blocks);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(canvas, 0, 0, blocks, blocks, 0, 0, SIZE, SIZE);
+    canvas.hidden = false;
+    photoTimer = setTimeout(sharpen, 130, blocks * 2);
+  }
+
+  // A corrupted packet leaves rows of the photo out of place
+  function tear() {
+    const band = SIZE / 20;
+    ctx.drawImage(photo, 0, 0, SIZE, SIZE);
+    for (let y = 0; y < SIZE; y += band) {
+      if (Math.random() > .4) continue;
+      const shift = between(-3, 3) * band;
+      const k = photo.naturalWidth / SIZE;
+      // drawn twice so the row wraps around
+      for (const x of [shift, shift - Math.sign(shift) * SIZE])
+        ctx.drawImage(photo, 0, y * k, SIZE * k, band * k, x, y, SIZE, band);
+    }
+    canvas.hidden = false;
+  }
+
+  function showPhoto(ok) {
+    if (!photo.complete) { photo.addEventListener('load', () => showPhoto(ok), { once: true }); return; }
+    if (!photo.naturalWidth) return;
+    clearTimeout(photoTimer);
+    if (ok) sharpen(); else tear();
+  }
 
   const between = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
   const oneDecimal = (min, max) => (between(min * 10, max * 10) / 10).toFixed(1);
@@ -78,6 +117,11 @@
     const got = crc16(received);
     const ok = got === sent;
     box.classList.toggle('dropped', !ok);
+    showPhoto(ok);
+    // Replays the trip from the device to the queue
+    box.classList.remove('sending');
+    box.getBoundingClientRect();
+    box.classList.add('sending');
     statusEl.textContent = ok
       ? box.dataset.ok
       : box.dataset.bad.replace('{sent}', hex(sent, 4)).replace('{got}', hex(got, 4));
