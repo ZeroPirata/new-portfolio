@@ -108,6 +108,15 @@
     ],
     "projetos": [
       {
+        "nome": "Caderneta",
+        "descricao": "Meu sistema de finanças pessoais e investimentos, feito em Go. É de uso particular, sem acesso público.",
+        "url": "",
+        "tags": ["go", "postgresql", "redis"],
+        "data_inicio": "2026-11-01",
+        "data_fim": "",
+        "academico": false
+      },
+      {
         "nome": "JobPipeline",
         "descricao": "Lê o link de uma vaga, compara com o perfil do usuário e gera um currículo em PDF adaptado a ela. A IA só escreve o texto: empresa, cargo e datas vêm do banco, então ela não consegue inventar experiência. Também mantém um catálogo de vagas de tecnologia de fontes públicas, em que indexar na gravação baixou a listagem de 9 mil vagas de até 1,8 s para menos de 100 ms.",
         "url": "https://github.com/ZeroPirata/jubilant-fishstick",
@@ -404,6 +413,15 @@
       {"category": "Other", "name": "TOTVS Protheus", "level": "intermediate", "tags": ["protheus", "totvs", "advpl", "erp", "legacy"]}
     ],
     "projects": [
+      {
+        "name": "Caderneta",
+        "description": "My personal finance and investment system, built in Go. Private use, with no public access.",
+        "url": "",
+        "tags": ["go", "postgresql", "redis"],
+        "start_date": "2026-11-01",
+        "end_date": "",
+        "academic": false
+      },
       {
         "name": "JobPipeline",
         "description": "Reads a job posting link, compares it with the user's profile and generates a tailored PDF résumé. The AI only writes the prose: company, role and dates come from the database, so it can't make up experience. It also keeps a catalog of tech jobs from public sources, where indexing on write cut listing 9,000 jobs from up to 1.8 s to under 100 ms.",
