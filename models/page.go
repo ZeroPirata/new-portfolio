@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"sort"
+	"strings"
 	"time"
 )
 
@@ -11,21 +12,25 @@ import (
 type PageData struct {
 	Lang           string // "en" | "pt"
 	OtherLangURL   string // "/" | "/pt"
-	OtherLangLabel string // "PT" | "EN"
+	OtherLangLabel string // "Português" | "English"
+	T              Text   // interface strings in Lang
 
-	ProfileImage    string
-	FullName        string
-	Phone           string
-	Email           string
-	About           string
-	LinkedIn        string
-	GitHub          string
-	Education       []Education
-	Experiences     []Experience
-	SkillCategories []string
-	SkillGroups     map[string][]Skill
-	Projects        []Project
-	Certificates    []Certificate
+	ProfileImage     string
+	FullName         string
+	Phone            string
+	Email            string
+	About            string
+	LinkedIn         string
+	GitHub           string
+	Portfolio        string
+	Education        []Education
+	Experiences      []Experience
+	SkillCategories  []string
+	SkillGroups      map[string][]Skill
+	FeaturedProjects []Project
+	OtherProjects    []Project  // the inventory
+	EmptySlots       []struct{} // fill the last row of the inventory
+	Certificates     []Certificate
 }
 
 type Education struct {
@@ -59,6 +64,8 @@ type Project struct {
 	Period      string
 	StartDate   string // ISO — used for sorting only
 	Academic    bool
+	Featured    bool
+	Icon        string // SVG path on an 8x8 grid
 }
 
 type Certificate struct {
@@ -86,7 +93,7 @@ func buildEN(c Career, localProfileImage string) PageData {
 		edu = append(edu, Education{
 			Institution: e.Institution,
 			Course:      e.Course,
-			Period:      formatPeriod(e.StartDate, e.EndDate, "Present"),
+			Period:      formatPeriod(e.StartDate, e.EndDate, "en"),
 			Description: e.Description,
 		})
 	}
@@ -108,7 +115,7 @@ func buildEN(c Career, localProfileImage string) PageData {
 			Role:         e.Role,
 			Description:  e.Description,
 			IsCurrentJob: e.IsCurrentJob,
-			Period:       formatPeriod(e.StartDate, endDate, "Present"),
+			Period:       formatPeriod(e.StartDate, endDate, "en"),
 			TechStack:    e.TechStack,
 			Achievements: e.Achievements,
 		})
@@ -137,37 +144,45 @@ func buildEN(c Career, localProfileImage string) PageData {
 			Description: p.Description,
 			URL:         p.URL,
 			Tags:        p.Tags,
-			Period:      formatPeriod(p.StartDate, p.EndDate, ""),
+			Period:      formatPeriod(p.StartDate, p.EndDate, "en"),
 			StartDate:   p.StartDate,
 			Academic:    p.Academic,
+			Featured:    p.Featured,
+			Icon:        spritePath(p.Sprite, p.Name),
 		})
 	}
+
+	featured, others := splitProjects(projs)
 
 	var certs []Certificate
 	for _, cert := range en.Certificates {
 		certs = append(certs, Certificate{
 			Name:         cert.Name,
 			Organization: cert.Organization,
-			IssueDate:    formatMonth(cert.IssueDate),
+			IssueDate:    formatMonth(cert.IssueDate, "en"),
 			URL:          cert.URL,
 		})
 	}
 
 	return PageData{
-		Lang: "en", OtherLangURL: "/pt", OtherLangLabel: "PT-BR",
-		ProfileImage:    resolveProfileImage(localProfileImage, c.Icon),
-		FullName:        c.Contact.FullName,
-		Phone:           c.Contact.Phone,
-		Email:           c.Contact.Email,
-		About:           en.Profile.About,
-		LinkedIn:        en.Links.LinkedIn,
-		GitHub:          en.Links.GitHub,
-		Education:       edu,
-		Experiences:     exps,
-		SkillCategories: cats,
-		SkillGroups:     groups,
-		Projects:        projs,
-		Certificates:    certs,
+		Lang: "en", OtherLangURL: "/pt", OtherLangLabel: "Português",
+		T:                texts["en"],
+		ProfileImage:     resolveProfileImage(localProfileImage, c.Icon),
+		FullName:         c.Contact.FullName,
+		Phone:            c.Contact.Phone,
+		Email:            c.Contact.Email,
+		About:            en.Profile.About,
+		LinkedIn:         en.Links.LinkedIn,
+		GitHub:           en.Links.GitHub,
+		Portfolio:        en.Links.Portfolio,
+		Education:        edu,
+		Experiences:      exps,
+		SkillCategories:  cats,
+		SkillGroups:      groups,
+		FeaturedProjects: featured,
+		OtherProjects:    others,
+		EmptySlots:       emptySlots(len(others)),
+		Certificates:     certs,
 	}
 }
 
@@ -179,7 +194,7 @@ func buildPT(c Career, localProfileImage string) PageData {
 		edu = append(edu, Education{
 			Institution: e.Instituicao,
 			Course:      e.Curso,
-			Period:      formatPeriod(e.DataInicio, e.DataFim, "Presente"),
+			Period:      formatPeriod(e.DataInicio, e.DataFim, "pt"),
 			Description: e.Descricao,
 		})
 	}
@@ -201,7 +216,7 @@ func buildPT(c Career, localProfileImage string) PageData {
 			Role:         e.Cargo,
 			Description:  e.Descricao,
 			IsCurrentJob: e.EmpregoAtual,
-			Period:       formatPeriod(e.DataInicio, endDate, "Presente"),
+			Period:       formatPeriod(e.DataInicio, endDate, "pt"),
 			TechStack:    e.Stack,
 			Achievements: e.Conquistas,
 		})
@@ -229,37 +244,45 @@ func buildPT(c Career, localProfileImage string) PageData {
 			Description: p.Descricao,
 			URL:         p.URL,
 			Tags:        p.Tags,
-			Period:      formatPeriod(p.DataInicio, p.DataFim, ""),
+			Period:      formatPeriod(p.DataInicio, p.DataFim, "pt"),
 			StartDate:   p.DataInicio,
 			Academic:    p.Academico,
+			Featured:    p.Destaque,
+			Icon:        spritePath(p.Sprite, p.Nome),
 		})
 	}
+
+	featured, others := splitProjects(projs)
 
 	var certs []Certificate
 	for _, cert := range pt.Certificados {
 		certs = append(certs, Certificate{
 			Name:         cert.Nome,
 			Organization: cert.Organizacao,
-			IssueDate:    formatMonth(cert.DataEmissao),
+			IssueDate:    formatMonth(cert.DataEmissao, "pt"),
 			URL:          cert.URL,
 		})
 	}
 
 	return PageData{
-		Lang: "pt", OtherLangURL: "/", OtherLangLabel: "EN",
-		ProfileImage:    resolveProfileImage(localProfileImage, c.Icon),
-		FullName:        c.Contact.FullName,
-		Phone:           c.Contact.Phone,
-		Email:           c.Contact.Email,
-		About:           pt.Perfil.Sobre,
-		LinkedIn:        pt.Links.LinkedIn,
-		GitHub:          pt.Links.GitHub,
-		Education:       edu,
-		Experiences:     exps,
-		SkillCategories: cats,
-		SkillGroups:     groups,
-		Projects:        projs,
-		Certificates:    certs,
+		Lang: "pt", OtherLangURL: "/", OtherLangLabel: "English",
+		T:                texts["pt"],
+		ProfileImage:     resolveProfileImage(localProfileImage, c.Icon),
+		FullName:         c.Contact.FullName,
+		Phone:            c.Contact.Phone,
+		Email:            c.Contact.Email,
+		About:            pt.Perfil.Sobre,
+		LinkedIn:         pt.Links.LinkedIn,
+		GitHub:           pt.Links.GitHub,
+		Portfolio:        pt.Links.Portfolio,
+		Education:        edu,
+		Experiences:      exps,
+		SkillCategories:  cats,
+		SkillGroups:      groups,
+		FeaturedProjects: featured,
+		OtherProjects:    others,
+		EmptySlots:       emptySlots(len(others)),
+		Certificates:     certs,
 	}
 }
 
@@ -306,18 +329,51 @@ func levelPercent(level string) int {
 	}
 }
 
-func formatPeriod(start, end, currentLabel string) string {
-	s := formatMonth(start)
-	if end == "" {
-		if currentLabel != "" {
-			return s + " — " + currentLabel
-		}
-		return s
-	}
-	return s + " — " + formatMonth(end)
+// inventoryColumns matches the .slots grid in style.css.
+const inventoryColumns = 4
+
+func emptySlots(filled int) []struct{} {
+	return make([]struct{}, (inventoryColumns-filled%inventoryColumns)%inventoryColumns)
 }
 
-func formatMonth(dateStr string) string {
+// splitProjects separates featured projects from the inventory, keeping the
+// date order. Among the featured, the ones with public code come first.
+func splitProjects(all []Project) (featured, others []Project) {
+	for _, p := range all {
+		if p.Featured {
+			featured = append(featured, p)
+		} else {
+			others = append(others, p)
+		}
+	}
+	sort.SliceStable(featured, func(i, j int) bool {
+		return featured[i].HasCode() && !featured[j].HasCode()
+	})
+	return featured, others
+}
+
+// HasCode reports whether the project's URL is its source code.
+func (p Project) HasCode() bool {
+	return strings.HasPrefix(p.URL, "https://github.com/")
+}
+
+// Year is the year the project started.
+func (p Project) Year() string {
+	year, _, _ := strings.Cut(p.StartDate, "-")
+	return year
+}
+
+func formatPeriod(start, end, lang string) string {
+	s := formatMonth(start, lang)
+	if end == "" {
+		return texts[lang].Since + " " + s
+	}
+	return s + " – " + formatMonth(end, lang)
+}
+
+var monthsPT = [...]string{"jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"}
+
+func formatMonth(dateStr, lang string) string {
 	if dateStr == "" {
 		return ""
 	}
@@ -325,7 +381,11 @@ func formatMonth(dateStr string) string {
 	if err != nil {
 		return dateStr
 	}
-	return fmt.Sprintf("%s %d", t.Month().String()[:3], t.Year())
+	month := t.Month().String()[:3]
+	if lang == "pt" {
+		month = monthsPT[t.Month()-1]
+	}
+	return fmt.Sprintf("%s %d", month, t.Year())
 }
 
 // resolveProfileImage returns the local static path when the file exists, otherwise

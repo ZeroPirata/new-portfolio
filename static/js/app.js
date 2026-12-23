@@ -1,143 +1,86 @@
-// ─── Scroll-reveal ────────────────────────────────────────────────────────────
-const revealObserver = new IntersectionObserver(
-  (entries) => entries.forEach(e => e.isIntersecting && e.target.classList.add('visible')),
-  { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
-);
+// The sample packet at the top of the page. The CRC is really computed:
+// pressing a byte flips one bit of it, and the receiver recalculates.
+{
+  const box = document.getElementById('packet');
+  const bytesEl = document.getElementById('packet-bytes');
+  const statusEl = document.getElementById('packet-status');
+  const restore = document.getElementById('packet-restore');
 
-document.querySelectorAll(
-  '.timeline-item, .skill-category, .project-row, .edu-item, .cert-card'
-).forEach(el => {
-  el.classList.add('reveal');
-  revealObserver.observe(el);
-});
+  const original = [...'temp=23.4;bat=87'].map(c => c.charCodeAt(0));
+  const received = [...original];
 
-// ─── Skills: show top 3 per category ─────────────────────────────────────────
-const SKILLS_VISIBLE = 3;
+  // CRC-16/MODBUS: reflected polynomial 0xA001, initial value 0xFFFF
+  const crc16 = bytes => bytes.reduce((crc, byte) => {
+    crc ^= byte;
+    for (let i = 0; i < 8; i++) crc = crc & 1 ? (crc >> 1) ^ 0xA001 : crc >> 1;
+    return crc;
+  }, 0xFFFF);
 
-document.querySelectorAll('.skill-category').forEach(category => {
-  const rows = category.querySelectorAll('.skill-row');
-  if (rows.length <= SKILLS_VISIBLE) return;
+  const hex = (n, size) => n.toString(16).toUpperCase().padStart(size, '0');
+  const printable = n => (n > 32 && n < 127 ? String.fromCharCode(n) : '?');
+  const sent = crc16(original);
 
-  rows.forEach((row, i) => { if (i >= SKILLS_VISIBLE) row.classList.add('skill-hidden'); });
+  const cell = (tag, top, bottom) => {
+    const el = document.createElement(tag);
+    const value = document.createElement('b');
+    const label = document.createElement('span');
+    value.textContent = top;
+    label.textContent = bottom;
+    el.append(value, label);
+    return el;
+  };
 
-  const hidden = rows.length - SKILLS_VISIBLE;
-  const btn = document.createElement('button');
-  btn.className = 'skill-toggle';
-  btn.textContent = `+ ${hidden} more`;
-
-  let open = false;
-  btn.addEventListener('click', () => {
-    open = !open;
-    rows.forEach((row, i) => { if (i >= SKILLS_VISIBLE) row.classList.toggle('skill-hidden', !open); });
-    btn.textContent = open ? 'Show less' : `+ ${hidden} more`;
-  });
-
-  category.appendChild(btn);
-});
-
-// ─── Certificates: show first 6, toggle the rest ──────────────────────────────
-const CERTS_VISIBLE = 6;
-const certsGrid   = document.getElementById('certs-grid');
-const certsToggle = document.getElementById('certs-toggle');
-
-if (certsGrid && certsToggle) {
-  const cards = certsGrid.querySelectorAll('.cert-card');
-  if (cards.length > CERTS_VISIBLE) {
-    cards.forEach((card, i) => { if (i >= CERTS_VISIBLE) card.classList.add('cert-hidden'); });
-    const hidden = cards.length - CERTS_VISIBLE;
-    certsToggle.textContent = `+ ${hidden} more`;
-    certsToggle.style.display = 'block';
-
-    let open = false;
-    certsToggle.addEventListener('click', () => {
-      open = !open;
-      cards.forEach((card, i) => { if (i >= CERTS_VISIBLE) card.classList.toggle('cert-hidden', !open); });
-      certsToggle.textContent = open ? 'Show less' : `+ ${hidden} more`;
+  const buttons = original.map((byte, i) => {
+    const btn = cell('button', '', '');
+    btn.type = 'button';
+    btn.addEventListener('click', () => {
+      received[i] = received[i] === original[i] ? original[i] ^ (1 << (i % 6)) : original[i];
+      render();
     });
-  }
-}
-
-// ─── Tech filter ──────────────────────────────────────────────────────────────
-const filterChipsEl = document.getElementById('filter-chips');
-const filterClearEl = document.getElementById('filter-clear');
-const expEmptyEl    = document.getElementById('exp-empty');
-const projEmptyEl   = document.getElementById('proj-empty');
-
-// All filterable items (experience + projects only)
-const filterables = [...document.querySelectorAll('[data-tags]')];
-
-// Count tag frequency across all filterable items
-const tagCount = {};
-filterables.forEach(el => {
-  el.dataset.tags.split(' ').filter(Boolean).forEach(tag => {
-    tagCount[tag] = (tagCount[tag] || 0) + 1;
-  });
-});
-
-// Show top 18 tags sorted by frequency
-const TOP = 18;
-const topTags = Object.entries(tagCount)
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, TOP)
-  .map(([tag]) => tag);
-
-// Build chip buttons
-topTags.forEach(tag => {
-  const btn = document.createElement('button');
-  btn.className = 'filter-chip';
-  btn.dataset.tag = tag;
-  btn.textContent = tag;
-  filterChipsEl.appendChild(btn);
-});
-
-// Filter state
-const activeTags = new Set();
-
-function applyFilters() {
-  const hasFilters = activeTags.size > 0;
-  filterClearEl.style.display = hasFilters ? 'inline-block' : 'none';
-
-  filterables.forEach(el => {
-    if (!hasFilters) {
-      el.classList.remove('filtered-out');
-      return;
-    }
-    const elTags = new Set(el.dataset.tags.split(' ').filter(Boolean));
-    const matches = [...activeTags].some(t => elTags.has(t)); // OR logic
-    el.classList.toggle('filtered-out', !matches);
+    return btn;
   });
 
-  // Empty state per section
-  const expItems  = document.querySelectorAll('#experience [data-tags]');
-  const projItems = document.querySelectorAll('#projects [data-tags]');
+  // Modbus sends the low byte first
+  const crcCells = [sent & 0xFF, sent >> 8].map(b => cell('div', hex(b, 2), 'CRC'));
 
-  const expAllHidden  = [...expItems].every(el => el.classList.contains('filtered-out'));
-  const projAllHidden = [...projItems].every(el => el.classList.contains('filtered-out'));
-
-  if (expEmptyEl)  expEmptyEl.classList.toggle('visible',  hasFilters && expAllHidden);
-  if (projEmptyEl) projEmptyEl.classList.toggle('visible', hasFilters && projAllHidden);
-}
-
-// Chip click — toggle active tag
-filterChipsEl.addEventListener('click', e => {
-  const btn = e.target.closest('.filter-chip');
-  if (!btn) return;
-
-  const tag = btn.dataset.tag;
-  if (activeTags.has(tag)) {
-    activeTags.delete(tag);
-    btn.classList.remove('active');
-  } else {
-    activeTags.add(tag);
-    btn.classList.add('active');
+  function render() {
+    buttons.forEach((btn, i) => {
+      const broken = received[i] !== original[i];
+      btn.firstChild.textContent = hex(received[i], 2);
+      btn.lastChild.textContent = printable(received[i]);
+      btn.setAttribute('aria-pressed', broken);
+      btn.setAttribute('aria-label', `${box.dataset.byte} ${i + 1}: ${hex(received[i], 2)}`);
+    });
+    const got = crc16(received);
+    const ok = got === sent;
+    box.classList.toggle('dropped', !ok);
+    statusEl.textContent = ok
+      ? box.dataset.ok
+      : box.dataset.bad.replace('{sent}', hex(sent, 4)).replace('{got}', hex(got, 4));
+    restore.hidden = received.every((b, i) => b === original[i]);
   }
 
-  applyFilters();
-});
+  restore.addEventListener('click', () => {
+    original.forEach((b, i) => { received[i] = b; });
+    render();
+    buttons[0].focus();
+  });
 
-// Clear all filters
-filterClearEl.addEventListener('click', () => {
-  activeTags.clear();
-  filterChipsEl.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
-  applyFilters();
-});
+  bytesEl.append(...buttons, ...crcCells);
+  render();
+  box.hidden = false;
+}
+
+// Project inventory: the selected slot shows its sheet. Without this script
+// every sheet stays visible. Radio inputs give the arrow keys for free.
+{
+  const inventory = document.getElementById('inventory');
+  if (inventory) {
+    const slots = [...inventory.querySelectorAll('input')];
+    const sheets = [...inventory.querySelectorAll('article')];
+    const show = () => slots.forEach((slot, i) => sheets[i].classList.toggle('open', slot.checked));
+    inventory.addEventListener('change', show);
+    inventory.classList.add('ready');
+    show();
+  }
+}

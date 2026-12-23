@@ -58,13 +58,14 @@ const notFoundHTML = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404</title>
+  <title>Page not found</title>
   <link rel="stylesheet" href="/static/css/style.css" />
 </head>
 <body>
-  <main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem">
-    <h1>404</h1>
-    <p><a href="/">gsbnunes.com.br</a></p>
+  <main class="not-found">
+    <h1>This page does not exist</h1>
+    <p><a href="/">Go to the home page</a></p>
+    <p lang="pt-BR">Esta página não existe. <a href="/pt">Ir para o início</a></p>
   </main>
 </body>
 </html>

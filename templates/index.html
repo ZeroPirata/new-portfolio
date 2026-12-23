@@ -1,173 +1,157 @@
 <!DOCTYPE html>
-<html lang="{{.Lang}}">
+<html lang="{{.T.HTMLLang}}">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{.FullName}}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{.FullName}}, {{.T.Role}}</title>
+  <meta name="description" content="{{.About}}" />
+  <meta name="theme-color" content="#e9ecee" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="{{.FullName}}, {{.T.Role}}" />
+  <meta property="og:description" content="{{.About}}" />
+  <meta property="og:image" content="{{.Portfolio}}/static/images/profile.jpg" />
+  <link rel="alternate" hreflang="en" href="{{.Portfolio}}/" />
+  <link rel="alternate" hreflang="pt-BR" href="{{.Portfolio}}/pt" />
+  <link rel="preload" href="/static/fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="{{asset "css/style.css"}}" />
 </head>
 <body>
 
-  <!-- ─── NAV ──────────────────────────────────────────────────────────── -->
-  <nav class="nav">
-    <a class="nav-logo" href="/">gsbn</a>
-    <div class="nav-links">
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a class="lang-toggle" href="{{safeURL .OtherLangURL}}">{{.OtherLangLabel}}</a>
-    </div>
-  </nav>
-
-  <!-- ─── HERO ─────────────────────────────────────────────────────────── -->
   <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-main">
-        <h1 class="hero-name">{{.FullName}}</h1>
-        <p class="hero-label mono">Backend Software Engineer</p>
-        <p class="hero-about">{{.About}}</p>
-        <div class="hero-contact mono">
-          <a href="mailto:{{.Email}}">{{.Email}}</a>
-          <span class="sep">·</span>
-          <span>{{.Phone}}</span>
-        </div>
-        <div class="hero-socials">
-          <a class="btn-link" href="{{safeURL .LinkedIn}}" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="btn-link" href="{{safeURL .GitHub}}" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
+    <nav class="nav wrap">
+      <a href="#experience">{{.T.Experience}}</a>
+      <a href="#projects">{{.T.Projects}}</a>
+      <a href="#contact">{{.T.Contact}}</a>
+      <a class="nav-lang" href="{{safeURL .OtherLangURL}}">{{.OtherLangLabel}}</a>
+    </nav>
 
-      <div class="hero-photo-wrap">
-        <img class="hero-photo" src="{{safeURL .ProfileImage}}" alt="{{.FullName}}" />
+    <div class="intro wrap">
+      <h1>{{.FullName}}</h1>
+      <img class="photo" src="{{safeURL .ProfileImage}}" alt="" width="400" height="400" />
+      <div class="intro-text">
+        <p class="role">{{.T.Role}}</p>
+        <p class="about">{{.About}}</p>
       </div>
     </div>
+
+    <!-- Built by app.js, which removes "hidden" -->
+    <section class="packet wrap" id="packet" aria-label="{{.T.PacketData}}" hidden
+      data-ok="{{.T.PacketOK}}" data-bad="{{.T.PacketBad}}" data-byte="{{.T.PacketByte}}">
+      <p class="packet-intro">{{.T.PacketIntro}}</p>
+      <div class="packet-bytes" id="packet-bytes"></div>
+      <div class="packet-result">
+        <p id="packet-status" role="status"></p>
+        <button type="button" id="packet-restore" hidden>{{.T.PacketRestore}}</button>
+      </div>
+    </section>
   </header>
 
-  <!-- ─── EXPERIENCE ───────────────────────────────────────────────────── -->
-  <section class="section" id="experience">
-    <h2 class="section-title">Experience</h2>
-
-    <p class="section-empty-msg" id="exp-empty">No experience matches this filter.</p>
-    <div class="timeline">
+  <main>
+    <section class="wrap section" id="experience">
+      <h2>{{.T.Experience}}</h2>
       {{range .Experiences}}
-      <article class="timeline-item" data-tags="{{tagStr .TechStack}}">
-        <div class="timeline-left">
-          <p class="timeline-period mono">{{.Period}}</p>
-        </div>
-        <div class="timeline-body">
-          <h3 class="timeline-role">{{.Role}}</h3>
-          <p class="timeline-company mono">{{.Company}}</p>
-          <p class="timeline-desc">{{.Description}}</p>
-          {{if .Achievements}}
-          <ul class="achievement-list">
-            {{range .Achievements}}<li>{{.}}</li>{{end}}
+      <article class="job">
+        <header>
+          <h3>{{.Company}}</h3>
+          <p>{{.Role}}</p>
+          <p class="quiet">{{.Period}}</p>
+        </header>
+        <div class="job-body">
+          <p class="lead">{{.Description}}</p>
+          <ul>
+            {{range .Achievements}}<li>{{.}}</li>
+            {{end}}
           </ul>
-          {{end}}
-          {{if .TechStack}}
-          <div class="tech-tags">
-            {{range .TechStack}}<span class="tag mono">{{.}}</span>{{end}}
-          </div>
-          {{end}}
+          {{if .TechStack}}<p class="quiet">{{join .TechStack ", "}}</p>{{end}}
         </div>
       </article>
       {{end}}
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── SKILLS ───────────────────────────────────────────────────────── -->
-  <section class="section" id="skills">
-    <h2 class="section-title">Skills</h2>
+    <section class="projects" id="projects">
+      <div class="wrap section">
+        <h2>{{.T.Projects}}</h2>
+        <div class="featured">
+          {{range .FeaturedProjects}}
+          <article>
+            <h3>{{.Name}}</h3>
+            <p>{{.Description}}</p>
+            <p class="quiet">{{join .Tags ", "}}</p>
+            {{if .URL}}<p><a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
+          </article>
+          {{end}}
+        </div>
 
-    <div class="skills-grid">
-      {{range .SkillCategories}}
-      {{$cat := .}}
-      {{$skills := index $.SkillGroups $cat}}
-      <div class="skill-category">
-        <h3 class="skill-cat-name mono">{{$cat}}</h3>
-        <ul class="skill-list">
-          {{range $skills}}
-          <li class="skill-row">
-            <span class="skill-name">{{.Name}}</span>
-            <span class="skill-badge level-{{.Level}}">{{.Level}}</span>
-          </li>
+        {{if .OtherProjects}}
+        <h3 class="inventory-title" id="inventory-title">{{.T.Others}}</h3>
+        <div class="inventory" id="inventory">
+          <div class="slots" role="radiogroup" aria-labelledby="inventory-title">
+            {{range $i, $p := .OtherProjects}}
+            <label class="slot">
+              <input type="radio" name="slot" value="{{$i}}"{{if not $i}} checked{{end}} />
+              <svg viewBox="0 0 8 8" aria-hidden="true"><path d="{{.Icon}}" /></svg>
+              <span>{{.Name}}</span>
+            </label>
+            {{end}}
+            {{range .EmptySlots}}<div class="slot empty"></div>{{end}}
+          </div>
+          <div class="sheets">
+            {{range .OtherProjects}}
+            <article>
+              <h4>{{.Name}}</h4>
+              <p>{{.Description}}</p>
+              <p class="quiet">{{if .Academic}}{{$.T.College}}, {{end}}{{.Year}}. {{join .Tags ", "}}</p>
+              {{if .URL}}<p><a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
+            </article>
+            {{end}}
+          </div>
+        </div>
+        {{end}}
+      </div>
+    </section>
+
+    <section class="wrap section facts">
+      <div>
+        <h2>{{.T.Skills}}</h2>
+        <dl>
+          {{range .SkillCategories}}
+          <div>
+            <dt>{{.}}</dt>
+            <dd>{{range $i, $s := index $.SkillGroups .}}{{if $i}}, {{end}}{{$s.Name}}{{end}}</dd>
+          </div>
+          {{end}}
+        </dl>
+      </div>
+      <div>
+        <h2>{{.T.Education}}</h2>
+        {{range .Education}}
+        <h3>{{.Course}}</h3>
+        <p>{{.Institution}}</p>
+        <p class="quiet">{{.Period}}</p>
+        <p>{{.Description}}</p>
+        {{end}}
+        <h3>{{.T.Certificates}}</h3>
+        <ul>
+          {{range .Certificates}}
+          <li><a href="{{safeURL .URL}}">{{.Name}}</a>, {{.Organization}}, {{.IssueDate}}</li>
           {{end}}
         </ul>
       </div>
-      {{end}}
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ─── PROJECTS ─────────────────────────────────────────────────────── -->
-  <section class="section" id="projects">
-    <h2 class="section-title">Projects</h2>
-
-    <p class="section-empty-msg" id="proj-empty">No projects match this filter.</p>
-    <div class="projects-list">
-      {{range .Projects}}
-      <a class="project-row" href="{{safeURL .URL}}" target="_blank" rel="noopener" data-tags="{{tagStr .Tags}}">
-        <div class="project-row-main">
-          <h3 class="project-name">{{.Name}}</h3>
-          <p class="project-desc">{{.Description}}</p>
-          <div class="project-tags">
-            {{range .Tags}}<span class="tag mono">{{.}}</span>{{end}}
-          </div>
-        </div>
-        <div class="project-row-meta">
-          <span class="mono project-period">{{.Period}}</span>
-          {{if .Academic}}<span class="badge-academic">Academic</span>{{end}}
-          <span class="project-arrow">↗</span>
-        </div>
-      </a>
-      {{end}}
-    </div>
-  </section>
-
-  <!-- ─── EDUCATION & CERTS ────────────────────────────────────────────── -->
-  <section class="section" id="education">
-    <h2 class="section-title">Education &amp; Certificates</h2>
-
-    <div class="edu-block">
-      {{range .Education}}
-      <div class="edu-item">
-        <span class="mono edu-period">{{.Period}}</span>
-        <h3 class="edu-course">{{.Course}}</h3>
-        <p class="edu-institution mono">{{.Institution}}</p>
-        <p class="edu-desc">{{.Description}}</p>
-      </div>
-      {{end}}
-    </div>
-
-    <div class="certs-block">
-      <h3 class="certs-subtitle mono">Certificates</h3>
-      <div class="certs-grid" id="certs-grid">
-        {{range .Certificates}}
-        <a class="cert-card" href="{{safeURL .URL}}" target="_blank" rel="noopener">
-          <div class="cert-card-top">
-            <span class="cert-org mono">{{.Organization}}</span>
-            <span class="cert-arrow">↗</span>
-          </div>
-          <span class="cert-name">{{.Name}}</span>
-          <span class="cert-date mono">{{.IssueDate}}</span>
-        </a>
-        {{end}}
-      </div>
-      <button class="certs-toggle" id="certs-toggle" style="display:none">+ more</button>
-    </div>
-  </section>
-
-  <!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
-  <footer class="footer">
-    <span class="mono footer-email">{{.Email}}</span>
-    <div class="footer-links">
-      <a href="{{safeURL .LinkedIn}}" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="{{safeURL .GitHub}}" target="_blank" rel="noopener">GitHub</a>
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>{{.T.Contact}}</h2>
+      <a class="email" href="mailto:{{.Email}}">{{.Email}}</a>
+      <ul>
+        {{if .Phone}}<li>{{.Phone}}</li>{{end}}
+        <li><a href="{{safeURL .LinkedIn}}">LinkedIn</a></li>
+        <li><a href="{{safeURL .GitHub}}">GitHub</a></li>
+      </ul>
     </div>
   </footer>
 
-  <script src="/static/js/app.js" defer></script>
+  <script src="{{asset "js/app.js"}}" defer></script>
 </body>
 </html>
