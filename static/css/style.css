@@ -64,7 +64,16 @@ a:hover { text-decoration-thickness: 4px; }
   padding-block: clamp(1rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.5rem);
 }
 h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8; letter-spacing: -.01em; }
-.photo { display: block; width: 100%; height: auto; grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+.board { position: relative; grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+.board svg { display: block; width: 100%; height: auto; }
+/* 240x240 screen inside the 320x452 board */
+.board img { position: absolute; left: 12.5%; top: 31.416%; width: 75%; height: auto; }
+.board-chip { font: 800 34px var(--plate); fill: #4a4f52; }
+.board-label { font: 650 13px 'Sofia Sans', sans-serif; fill: #eef1f2; }
+.board-led { fill: var(--yellow); }
+.packet-dropped .board-led { fill: #e5342b; }
+.board-led.blink { animation: blink .4s steps(2, jump-none); }
+@keyframes blink { 50% { opacity: 0; } }
 .intro-text { max-width: 41rem; }
 .role { font-family: var(--plate); font-size: 2rem; font-weight: 750; line-height: 1.1; }
 .location { font-weight: 650; margin-bottom: .75rem; }
@@ -148,7 +157,7 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .ready .sheets > .open { visibility: visible; }
 
 @media (prefers-reduced-motion: reduce) {
-  .slot:has(:checked) svg { animation: none; }
+  .slot:has(:checked) svg, .board-led.blink { animation: none; }
 }
 
 /* Skills and education */
@@ -182,7 +191,7 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
   .job, .featured, .inventory, .facts { grid-template-columns: 1fr; }
   .intro { grid-template-columns: 1fr; }
   h1 { font-size: clamp(3.9rem, 22vw, 9rem); }
-  .photo { grid-column: 1; grid-row: auto; width: min(60%, 15rem); }
+  .board { grid-column: 1; grid-row: auto; width: min(62%, 15rem); }
   .packet-bytes { grid-template-columns: repeat(6, 1fr); }
   .packet-bytes > * { min-height: 4rem; }
 }
