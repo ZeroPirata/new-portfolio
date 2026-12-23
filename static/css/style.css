@@ -1,4 +1,5 @@
-/* Yellow of an electrical panel, black ink, white page.
+/* Light grey of an equipment cabinet, black ink, white page. Yellow is only a
+   signal: the CRC bytes, a corrupted byte and the main project.
    Sofia Sans for reading, its extra-condensed cut for names and headings. */
 
 @font-face {
@@ -49,7 +50,7 @@ a:hover { text-decoration-thickness: 4px; }
 .quiet { color: var(--grey); font-size: 1rem; }
 
 /* Top of the page */
-.hero { background: var(--yellow); }
+.hero { background: var(--panel); }
 
 .nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding-block: 1rem; }
 .nav a { padding-block: .5rem; font-weight: 600; text-decoration: none; }
@@ -82,7 +83,7 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .packet-bytes b { font-family: var(--plate); font-size: 2rem; font-weight: 750; }
 .packet-bytes span { font-size: .95rem; }
 .packet-bytes button { cursor: pointer; }
-.packet-bytes button:hover { background: #fff0b8; }
+.packet-bytes button:hover { background: var(--panel); }
 .packet-bytes button:focus-visible { outline-offset: -5px; }
 .packet-bytes button[aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
 .packet-bytes button[aria-pressed="true"]:focus-visible { outline-color: var(--yellow); }
@@ -111,9 +112,9 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .projects :focus-visible { outline-color: var(--yellow); }
 .own { display: grid; grid-template-columns: 2.2fr 1fr; gap: 3rem var(--gap); margin-top: 2.5rem; }
 .own article > * + * { margin-top: .9rem; }
-.own h3 { font-size: 2.5rem; color: var(--yellow); }
+.own h3 { font-size: 2.5rem; }
 .own article:first-child { font-size: 1.3rem; line-height: 1.5; }
-.own article:first-child h3 { font-size: clamp(4rem, 10vw, 7.5rem); font-weight: 900; line-height: .85; }
+.own article:first-child h3 { font-size: clamp(4rem, 10vw, 7.5rem); font-weight: 900; line-height: .85; color: var(--yellow); }
 
 .college { display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem var(--gap); }
 .college h2 { font-size: clamp(2.25rem, 4vw, 3rem); margin-bottom: .75rem; }
@@ -132,11 +133,11 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .facts ul { list-style: none; }
 
 /* Contact */
-.contact { background: var(--yellow); padding-block: clamp(3rem, 6vw, 5rem); }
+.contact { background: var(--panel); padding-block: clamp(3rem, 6vw, 5rem); }
 .email { display: inline-block; margin-block: 1rem 1.25rem; font-size: clamp(1.2rem, 3.2vw, 2.25rem); font-weight: 600; overflow-wrap: anywhere; }
 .contact ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 
-.not-found { min-height: 100vh; display: grid; align-content: center; gap: 1rem; padding: 1.5rem max(1.5rem, 8vw); background: var(--yellow); }
+.not-found { min-height: 100vh; display: grid; align-content: center; gap: 1rem; padding: 1.5rem max(1.5rem, 8vw); background: var(--panel); }
 .not-found h1 { font-size: clamp(3.5rem, 11vw, 8rem); }
 
 @media (max-width: 62rem) {
