@@ -1,5 +1,5 @@
 /* Light grey of an equipment cabinet, black ink, white page. Yellow is only a
-   signal: the CRC bytes, a corrupted byte and the main project.
+   signal: the CRC bytes, a corrupted byte and the project links.
    Sofia Sans for reading, its extra-condensed cut for names and headings. */
 
 @font-face {
@@ -110,11 +110,14 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .projects { background: var(--ink); color: var(--white); }
 .projects .quiet { color: #bdbab1; }
 .projects :focus-visible { outline-color: var(--yellow); }
-.own { display: grid; align-items: start; grid-template-columns: 2.2fr 1fr; gap: 3rem var(--gap); margin-top: 2.5rem; }
-.own article > * + * { margin-top: .9rem; }
-.own h3 { font-size: 2.5rem; }
-.own article:first-child { font-size: 1.3rem; line-height: 1.5; grid-row: span 2; }
-.own article:first-child h3 { font-size: clamp(4rem, 10vw, 7.5rem); font-weight: 900; line-height: .85; color: var(--yellow); }
+.own { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); margin-top: 2.5rem; }
+.own article { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1rem var(--gap); align-items: start; }
+.own h3 { font-size: clamp(3.5rem, 8.2vw, 6.75rem); font-weight: 900; line-height: .85; }
+.own article > div { font-size: 1.2rem; }
+.own article > div > * + * { margin-top: .75rem; }
+.own a { text-decoration-color: var(--yellow); }
+.own .private h3 { font-size: 2.5rem; font-weight: 750; line-height: 1; }
+.own .private > div { font-size: 1.125rem; }
 
 .college { display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem var(--gap); }
 .college h2 { font-size: clamp(2.25rem, 4vw, 3rem); margin-bottom: .75rem; }
@@ -145,8 +148,7 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 }
 @media (max-width: 46rem) {
   .nav { gap: 0 1rem; font-size: 1rem; }
-  .job, .own, .college, .facts, .college ul { grid-template-columns: 1fr; }
-  .own article:first-child { grid-row: auto; }
+  .job, .own article, .college, .facts, .college ul { grid-template-columns: 1fr; }
   .intro { grid-template-columns: 1fr; }
   h1 { font-size: clamp(3.9rem, 22vw, 9rem); }
   .photo { grid-column: 1; grid-row: auto; width: min(60%, 15rem); }

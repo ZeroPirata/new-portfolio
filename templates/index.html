@@ -73,11 +73,13 @@
         <h2>{{.T.Projects}}</h2>
         <div class="own">
           {{range .PersonalProjects}}
-          <article>
+          <article{{if not .URL}} class="private"{{end}}>
             <h3>{{.Name}}</h3>
-            <p>{{.Description}}</p>
-            <p class="quiet">{{join .Tags ", "}}. {{.Period}}.</p>
-            {{if .URL}}<p><a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
+            <div>
+              <p>{{.Description}}</p>
+              <p class="quiet">{{join .Tags ", "}}. {{.Period}}.</p>
+              {{if .URL}}<p><a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
+            </div>
           </article>
           {{end}}
         </div>
