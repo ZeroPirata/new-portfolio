@@ -109,8 +109,8 @@
     "projetos": [
       {
         "nome": "Codebreaker",
-        "descricao": "Treino diário de programação: a IA cria um desafio por dia, e o código enviado é executado e testado de verdade. Acesso só por convite.",
-        "url": "",
+        "descricao": "Treino diário de programação: a IA cria um desafio por dia, e o código enviado roda em um contêiner isolado, contra testes escondidos. O acesso é por convite: fale comigo e eu libero.",
+        "url": "https://breaker.gsbnunes.com.br",
         "tags": ["Go", "PostgreSQL", "Docker"],
         "data_inicio": "2026-11-27",
         "data_fim": "",
@@ -424,8 +424,8 @@
     "projects": [
       {
         "name": "Codebreaker",
-        "description": "Daily programming practice: AI writes one challenge a day, and submitted code is actually run and tested. Invite only.",
-        "url": "",
+        "description": "Daily programming practice: AI writes one challenge a day, and submitted code runs in an isolated container against hidden tests. Access is by invite: get in touch and I'll let you in.",
+        "url": "https://breaker.gsbnunes.com.br",
         "tags": ["Go", "PostgreSQL", "Docker"],
         "start_date": "2026-11-27",
         "end_date": "",

@@ -14,6 +14,7 @@ type Text struct {
 	Certificates string
 	Contact      string
 	Code         string
+	Site         string
 	Since        string
 
 	PacketIntro   string
@@ -37,6 +38,7 @@ var texts = map[string]Text{
 		Certificates: "Certificates",
 		Contact:      "Get in touch",
 		Code:         "See the code",
+		Site:         "Open the site",
 		Since:        "Since",
 
 		PacketIntro:   "At TECSUS I received packets like this one from devices in the field. Press a byte to corrupt it on the way.",
@@ -58,6 +60,7 @@ var texts = map[string]Text{
 		Certificates: "Certificados",
 		Contact:      "Fale comigo",
 		Code:         "Ver o código",
+		Site:         "Abrir o site",
 		Since:        "Desde",
 
 		PacketIntro:   "Na TECSUS, eu recebia pacotes como este de dispositivos em campo. Aperte um byte para corrompê-lo no caminho.",

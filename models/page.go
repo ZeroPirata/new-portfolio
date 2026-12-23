@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"sort"
+	"strings"
 	"time"
 )
 
@@ -320,7 +321,8 @@ func levelPercent(level string) int {
 }
 
 // splitProjects separates personal from academic work, keeping the date order.
-// Personal projects the reader can open come before private ones.
+// Personal projects with public code come first, then those with only a site,
+// then private ones.
 func splitProjects(all []Project) (personal, academic []Project) {
 	for _, p := range all {
 		if p.Academic {
@@ -330,9 +332,25 @@ func splitProjects(all []Project) (personal, academic []Project) {
 		}
 	}
 	sort.SliceStable(personal, func(i, j int) bool {
-		return personal[i].URL != "" && personal[j].URL == ""
+		return personal[i].openness() > personal[j].openness()
 	})
 	return personal, academic
+}
+
+// HasCode reports whether the project's URL is its source code.
+func (p Project) HasCode() bool {
+	return strings.HasPrefix(p.URL, "https://github.com/")
+}
+
+func (p Project) openness() int {
+	switch {
+	case p.HasCode():
+		return 2
+	case p.URL != "":
+		return 1
+	default:
+		return 0
+	}
 }
 
 func formatPeriod(start, end, lang string) string {
