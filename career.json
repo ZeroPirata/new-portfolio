@@ -6,7 +6,8 @@
   },
   "ptbr": {
     "perfil": {
-      "sobre": "Sou desenvolvedor backend e trabalho principalmente com Go. Hoje, na liax Tech, passo para microsserviços regras de cálculo do setor de energia que viviam dentro do TOTVS Protheus. Antes disso trabalhei com telecom, processando dados de rede de dispositivos IoT, e com telemetria em Python, recebendo pacotes UDP direto dos equipamentos. Fora do trabalho, desenvolvo e mantenho no ar meus próprios sistemas."
+      "sobre": "Sou desenvolvedor backend e trabalho principalmente com Go. Hoje, na liax Tech, passo para microsserviços regras de cálculo do setor de energia que viviam dentro do TOTVS Protheus. Antes disso trabalhei com telecom, processando dados de rede de dispositivos IoT, e com telemetria em Python, recebendo pacotes UDP direto dos equipamentos. Fora do trabalho, desenvolvo e mantenho no ar meus próprios sistemas.",
+      "local": "São José dos Campos, remoto ou híbrido"
     },
     "links": {
       "linkedin": "https://www.linkedin.com/in/gsbicho/",
@@ -139,7 +140,8 @@
         "academico": false
       },
       {
-        "nome": "DataBoost (Dom Rock)",
+        "nome": "DataBoost",
+        "parceiro": "Dom Rock",
         "sprite": "03031B1B1BDBDBDB",
         "descricao": "Dashboards para explorar avaliações de produtos, com os textos processados por técnicas de linguagem natural.",
         "url": "https://github.com/TheAchieversDSM/API-2024.1",
@@ -149,7 +151,8 @@
         "academico": true
       },
       {
-        "nome": "Gerenciador de tarefas (Oracle)",
+        "nome": "Gerenciador de tarefas",
+        "parceiro": "Oracle",
         "sprite": "FF818387CDF9B1FF",
         "descricao": "App mobile de tarefas com priorização e painéis de resultado.",
         "url": "https://github.com/TheAchieversDSM/API-2023.2",
@@ -159,7 +162,8 @@
         "academico": true
       },
       {
-        "nome": "Estações meteorológicas (Tecsus)",
+        "nome": "Estações meteorológicas",
+        "parceiro": "Tecsus",
         "sprite": "99423CBDBD3C4299",
         "descricao": "Aplicação web para estações meteorológicas de baixo custo: um ESP32 coleta os dados e o sistema mostra painéis e dispara alertas.",
         "url": "https://github.com/TheAchieversDSM/API-2023.1",
@@ -169,7 +173,8 @@
         "academico": true
       },
       {
-        "nome": "Cross-selling (UOL)",
+        "nome": "Cross-selling",
+        "parceiro": "UOL",
         "sprite": "C07F557F7E407F22",
         "descricao": "E-commerce que sugere produtos relacionados durante a navegação.",
         "url": "https://github.com/Group-NoName/NoName-Uol",
@@ -179,7 +184,8 @@
         "academico": true
       },
       {
-        "nome": "Gestão de RH (Ionic Health)",
+        "nome": "Gestão de RH",
+        "parceiro": "Ionic Health",
         "sprite": "3C3C3C187EFFFFDB",
         "descricao": "Sistema web de colaboradores, cargos e salários, com onboarding automatizado.",
         "url": "https://github.com/excalibur-coders/IONICRH",
@@ -196,13 +202,6 @@
         "data_emissao": "2025-10-01",
         "url": "https://www.hackerrank.com/certificates/iframe/1a5a44439aba",
         "tags": ["sql", "postgresql", "database", "advanced"]
-      },
-      {
-        "nome": "Go (Basic)",
-        "organizacao": "HackerRank",
-        "data_emissao": "2025-10-01",
-        "url": "https://www.hackerrank.com/certificates/iframe/89792e583aee",
-        "tags": ["golang", "go", "backend"]
       }
     ],
     "filtros_vaga": [
@@ -330,7 +329,8 @@
   },
   "en": {
     "profile": {
-      "about": "I'm a backend developer working mostly in Go. At liax Tech I move energy-sector calculation rules out of TOTVS Protheus and into microservices. Before that I worked in telecom, processing network data from IoT devices, and in telemetry with Python, receiving UDP packets straight from the hardware. Outside work, I build and run my own systems in production."
+      "about": "I'm a backend developer working mostly in Go. At liax Tech I move energy-sector calculation rules out of TOTVS Protheus and into microservices. Before that I worked in telecom, processing network data from IoT devices, and in telemetry with Python, receiving UDP packets straight from the hardware. Outside work, I build and run my own systems in production.",
+      "location": "São José dos Campos, Brazil. Remote or hybrid"
     },
     "links": {
       "linkedin": "https://www.linkedin.com/in/gsbicho/",
@@ -463,7 +463,8 @@
         "academic": false
       },
       {
-        "name": "DataBoost (Dom Rock)",
+        "name": "DataBoost",
+        "partner": "Dom Rock",
         "sprite": "03031B1B1BDBDBDB",
         "description": "Dashboards for exploring product reviews, with the text processed using NLP techniques.",
         "url": "https://github.com/TheAchieversDSM/API-2024.1",
@@ -473,7 +474,8 @@
         "academic": true
       },
       {
-        "name": "Task manager (Oracle)",
+        "name": "Task manager",
+        "partner": "Oracle",
         "sprite": "FF818387CDF9B1FF",
         "description": "Mobile task app with prioritization and results dashboards.",
         "url": "https://github.com/TheAchieversDSM/API-2023.2",
@@ -483,7 +485,8 @@
         "academic": true
       },
       {
-        "name": "Weather stations (Tecsus)",
+        "name": "Weather stations",
+        "partner": "Tecsus",
         "sprite": "99423CBDBD3C4299",
         "description": "Web app for low-cost weather stations: an ESP32 collects the data, and the system shows dashboards and sends alerts.",
         "url": "https://github.com/TheAchieversDSM/API-2023.1",
@@ -493,7 +496,8 @@
         "academic": true
       },
       {
-        "name": "Cross-selling (UOL)",
+        "name": "Cross-selling",
+        "partner": "UOL",
         "sprite": "C07F557F7E407F22",
         "description": "E-commerce site that suggests related products while you browse.",
         "url": "https://github.com/Group-NoName/NoName-Uol",
@@ -503,7 +507,8 @@
         "academic": true
       },
       {
-        "name": "HR management (Ionic Health)",
+        "name": "HR management",
+        "partner": "Ionic Health",
         "sprite": "3C3C3C187EFFFFDB",
         "description": "Web system for employees, roles and salaries, with automated onboarding.",
         "url": "https://github.com/excalibur-coders/IONICRH",
@@ -520,13 +525,6 @@
         "issue_date": "2025-10-01",
         "url": "https://www.hackerrank.com/certificates/iframe/1a5a44439aba",
         "tags": ["sql", "postgresql", "database", "advanced"]
-      },
-      {
-        "name": "Go (Basic)",
-        "organization": "HackerRank",
-        "issue_date": "2025-10-01",
-        "url": "https://www.hackerrank.com/certificates/iframe/89792e583aee",
-        "tags": ["golang", "go", "backend"]
       }
     ],
     "job_filters": [

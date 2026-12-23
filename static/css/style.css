@@ -66,7 +66,8 @@ a:hover { text-decoration-thickness: 4px; }
 h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8; letter-spacing: -.01em; }
 .photo { display: block; width: 100%; height: auto; grid-column: 2; grid-row: 1 / span 2; align-self: end; }
 .intro-text { max-width: 41rem; }
-.role { font-family: var(--plate); font-size: 2rem; font-weight: 750; line-height: 1.1; margin-bottom: .5rem; }
+.role { font-family: var(--plate); font-size: 2rem; font-weight: 750; line-height: 1.1; }
+.location { font-weight: 650; margin-bottom: .75rem; }
 .about { font-size: 1.2rem; }
 .reach { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1.25rem; font-size: 1.2rem; font-weight: 650; }
 
@@ -123,8 +124,8 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 2px; background: #57534a; }
 .slot {
   position: relative;
-  display: grid; justify-items: center; align-content: center; gap: .6rem;
-  min-height: 9rem; padding: .75rem .5rem;
+  display: grid; justify-items: center; align-content: start; gap: .6rem;
+  min-height: 8.75rem; padding: 1.1rem .5rem .75rem;
   background: var(--ink); cursor: pointer;
   font-size: 1rem; line-height: 1.15; text-align: center;
 }
@@ -141,6 +142,7 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .ready .sheets { position: sticky; top: 1.5rem; }
 .sheets h4 { font-family: var(--plate); font-size: 2.5rem; font-weight: 800; line-height: 1; }
 .sheets article > * + * { margin-top: .6rem; }
+.sheets article > .partner { margin-top: .1rem; font-weight: 650; }
 /* All sheets share one cell, so the page does not jump when switching */
 .ready .sheets > * { grid-area: 1 / 1; visibility: hidden; }
 .ready .sheets > .open { visibility: visible; }
@@ -173,7 +175,7 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 @media (max-width: 46rem) {
   .slots { grid-template-columns: repeat(3, 1fr); }
   .ready .sheets { position: static; }
-  .slot { min-height: 7.5rem; font-size: .95rem; }
+  .slot { min-height: 7.5rem; padding-inline: .25rem; font-size: .95rem; }
   .slot svg { width: 2.75rem; height: 2.75rem; }
   .slot.empty { display: none; }
   .nav { gap: 0 1rem; font-size: 1rem; }

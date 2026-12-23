@@ -37,6 +37,7 @@ type LanguagePTBR struct {
 
 type ProfilePTBR struct {
 	Sobre string `json:"sobre"`
+	Local string `json:"local"`
 }
 
 type EducationPTBR struct {
@@ -67,6 +68,7 @@ type SkillPTBR struct {
 }
 
 type ProjectPTBR struct {
+	Parceiro   string   `json:"parceiro"` // company the project was made for
 	Nome       string   `json:"nome"`
 	Descricao  string   `json:"descricao"`
 	URL        string   `json:"url"`
@@ -101,7 +103,8 @@ type LanguageEN struct {
 }
 
 type ProfileEN struct {
-	About string `json:"about"`
+	About    string `json:"about"`
+	Location string `json:"location"`
 }
 
 type EducationEN struct {
@@ -132,6 +135,7 @@ type SkillEN struct {
 }
 
 type ProjectEN struct {
+	Partner     string   `json:"partner"` // company the project was made for
 	Name        string   `json:"name"`
 	Description string   `json:"description"`
 	URL         string   `json:"url"`
