@@ -150,11 +150,18 @@ func securityHeaders(next http.Handler) http.Handler {
 	})
 }
 
+// projectRow is what the "project-row" template needs.
+type projectRow struct {
+	Project models.Project
+	T       models.Text
+}
+
 func templateFuncs() template.FuncMap {
 	return template.FuncMap{
 		"safeURL": func(s string) template.URL { return template.URL(s) },
 		"asset":   assetURL,
 		"join":    strings.Join,
+		"row":     func(p models.Project, t models.Text) projectRow { return projectRow{p, t} },
 	}
 }
 

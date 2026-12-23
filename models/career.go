@@ -74,6 +74,7 @@ type ProjectPTBR struct {
 	DataInicio string   `json:"data_inicio"`
 	DataFim    string   `json:"data_fim"`
 	Academico  bool     `json:"academico"`
+	Destaque   bool     `json:"destaque"` // shown large at the top of the section
 }
 
 type CertificatePTBR struct {
@@ -136,6 +137,7 @@ type ProjectEN struct {
 	StartDate   string   `json:"start_date"`
 	EndDate     string   `json:"end_date"`
 	Academic    bool     `json:"academic"`
+	Featured    bool     `json:"featured"` // shown large at the top of the section
 }
 
 type CertificateEN struct {

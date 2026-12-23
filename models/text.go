@@ -7,8 +7,9 @@ type Text struct {
 	Role         string
 	Experience   string
 	Projects     string
-	Academic     string
-	AcademicNote string
+	Others       string
+	Older        string
+	College      string
 	Skills       string
 	Education    string
 	Certificates string
@@ -31,8 +32,9 @@ var texts = map[string]Text{
 		Role:         "Backend developer",
 		Experience:   "Experience",
 		Projects:     "Projects",
-		Academic:     "College projects",
-		AcademicNote: "Built in teams at FATEC, for partner companies.",
+		Others:       "Other projects",
+		Older:        "Show older projects",
+		College:      "College project",
 		Skills:       "What I work with",
 		Education:    "Education",
 		Certificates: "Certificates",
@@ -53,8 +55,9 @@ var texts = map[string]Text{
 		Role:         "Desenvolvedor backend",
 		Experience:   "Experiência",
 		Projects:     "Projetos",
-		Academic:     "Projetos da faculdade",
-		AcademicNote: "Feitos em equipe na FATEC, para empresas parceiras.",
+		Others:       "Outros projetos",
+		Older:        "Mostrar projetos mais antigos",
+		College:      "Projeto da faculdade",
 		Skills:       "Com o que trabalho",
 		Education:    "Formação",
 		Certificates: "Certificados",

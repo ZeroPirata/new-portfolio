@@ -71,35 +71,32 @@
     <section class="projects" id="projects">
       <div class="wrap section">
         <h2>{{.T.Projects}}</h2>
-        <div class="own">
-          {{range .PersonalProjects}}
-          <article{{if not .URL}} class="private"{{end}}>
+        <div class="featured">
+          {{range .FeaturedProjects}}
+          <article>
             <h3>{{.Name}}</h3>
-            <div>
-              <p>{{.Description}}</p>
-              <p class="quiet">{{join .Tags ", "}}. {{.Period}}.</p>
-              {{if .URL}}<p><a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
-            </div>
+            <p>{{.Description}}</p>
+            <p class="quiet">{{join .Tags ", "}}</p>
+            {{if .URL}}<p><a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
           </article>
           {{end}}
         </div>
-      </div>
-    </section>
 
-    <section class="wrap section college">
-      <div>
-        <h2>{{.T.Academic}}</h2>
-        <p>{{.T.AcademicNote}}</p>
-      </div>
-      <ul>
-        {{range .AcademicProjects}}
-        <li>
-          <h3><a href="{{safeURL .URL}}">{{.Name}}</a></h3>
-          <p>{{.Description}}</p>
-          <p class="quiet">{{.Period}}</p>
-        </li>
+        {{if .OtherProjects}}
+        <h3 class="others-title">{{.T.Others}}</h3>
+        <ul class="others">
+          {{range .OtherProjects}}{{template "project-row" (row . $.T)}}{{end}}
+        </ul>
         {{end}}
-      </ul>
+        {{if .OlderProjects}}
+        <details>
+          <summary>{{.T.Older}} ({{len .OlderProjects}})</summary>
+          <ul class="others">
+            {{range .OlderProjects}}{{template "project-row" (row . $.T)}}{{end}}
+          </ul>
+        </details>
+        {{end}}
+      </div>
     </section>
 
     <section class="wrap section facts">
@@ -147,3 +144,14 @@
   <script src="{{asset "js/app.js"}}" defer></script>
 </body>
 </html>
+
+{{define "project-row"}}
+<li>
+  <span class="quiet">{{.Project.Year}}</span>
+  <b>{{if .Project.URL}}<a href="{{safeURL .Project.URL}}">{{.Project.Name}}</a>{{else}}{{.Project.Name}}{{end}}</b>
+  <div>
+    <p>{{.Project.Description}}</p>
+    <p class="quiet">{{if .Project.Academic}}{{.T.College}}. {{end}}{{join .Project.Tags ", "}}</p>
+  </div>
+</li>
+{{end}}

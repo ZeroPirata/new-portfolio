@@ -109,6 +109,7 @@
     "projetos": [
       {
         "nome": "Codebreaker",
+        "destaque": true,
         "descricao": "Treino diário de programação: a IA cria um desafio por dia, e o código enviado roda em um contêiner isolado, contra testes escondidos. O acesso é por convite: fale comigo e eu libero.",
         "url": "https://breaker.gsbnunes.com.br",
         "tags": ["Go", "PostgreSQL", "Docker"],
@@ -127,7 +128,8 @@
       },
       {
         "nome": "JobPipeline",
-        "descricao": "Lê o link de uma vaga, compara com o perfil do usuário e gera um currículo em PDF adaptado a ela. A IA só escreve o texto: empresa, cargo e datas vêm do banco, então ela não consegue inventar experiência. Também mantém um catálogo de vagas de tecnologia de fontes públicas, em que indexar na gravação baixou a listagem de 9 mil vagas de até 1,8 s para menos de 100 ms.",
+        "destaque": true,
+        "descricao": "Lê o link de uma vaga e gera um currículo em PDF adaptado a ela. A IA só escreve o texto: empresa, cargo e datas vêm do banco. O catálogo próprio lista 9 mil vagas em menos de 100 ms.",
         "url": "https://github.com/ZeroPirata/jubilant-fishstick",
         "tags": ["Go", "PostgreSQL", "Redis", "SSE", "Prometheus", "Docker", "LLM"],
         "data_inicio": "2026-04-01",
@@ -424,6 +426,7 @@
     "projects": [
       {
         "name": "Codebreaker",
+        "featured": true,
         "description": "Daily programming practice: AI writes one challenge a day, and submitted code runs in an isolated container against hidden tests. Access is by invite: get in touch and I'll let you in.",
         "url": "https://breaker.gsbnunes.com.br",
         "tags": ["Go", "PostgreSQL", "Docker"],
@@ -442,7 +445,8 @@
       },
       {
         "name": "JobPipeline",
-        "description": "Reads a job posting link, compares it with the user's profile and generates a tailored PDF résumé. The AI only writes the prose: company, role and dates come from the database, so it can't make up experience. It also keeps a catalog of tech jobs from public sources, where indexing on write cut listing 9,000 jobs from up to 1.8 s to under 100 ms.",
+        "featured": true,
+        "description": "Reads a job posting link and generates a PDF résumé tailored to it. The AI only writes the prose: company, role and dates come from the database. Its own catalog lists 9,000 jobs in under 100 ms.",
         "url": "https://github.com/ZeroPirata/jubilant-fishstick",
         "tags": ["Go", "PostgreSQL", "Redis", "SSE", "Prometheus", "Docker", "LLM"],
         "start_date": "2026-04-01",

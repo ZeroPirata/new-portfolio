@@ -27,8 +27,9 @@ type PageData struct {
 	Experiences      []Experience
 	SkillCategories  []string
 	SkillGroups      map[string][]Skill
-	PersonalProjects []Project
-	AcademicProjects []Project
+	FeaturedProjects []Project
+	OtherProjects    []Project // compact list
+	OlderProjects    []Project // same list, collapsed
 	Certificates     []Certificate
 }
 
@@ -63,6 +64,7 @@ type Project struct {
 	Period      string
 	StartDate   string // ISO — used for sorting only
 	Academic    bool
+	Featured    bool
 }
 
 type Certificate struct {
@@ -144,10 +146,11 @@ func buildEN(c Career, localProfileImage string) PageData {
 			Period:      formatPeriod(p.StartDate, p.EndDate, "en"),
 			StartDate:   p.StartDate,
 			Academic:    p.Academic,
+			Featured:    p.Featured,
 		})
 	}
 
-	personal, academic := splitProjects(projs)
+	featured, others, older := splitProjects(projs)
 
 	var certs []Certificate
 	for _, cert := range en.Certificates {
@@ -174,8 +177,9 @@ func buildEN(c Career, localProfileImage string) PageData {
 		Experiences:      exps,
 		SkillCategories:  cats,
 		SkillGroups:      groups,
-		PersonalProjects: personal,
-		AcademicProjects: academic,
+		FeaturedProjects: featured,
+		OtherProjects:    others,
+		OlderProjects:    older,
 		Certificates:     certs,
 	}
 }
@@ -241,10 +245,11 @@ func buildPT(c Career, localProfileImage string) PageData {
 			Period:      formatPeriod(p.DataInicio, p.DataFim, "pt"),
 			StartDate:   p.DataInicio,
 			Academic:    p.Academico,
+			Featured:    p.Destaque,
 		})
 	}
 
-	personal, academic := splitProjects(projs)
+	featured, others, older := splitProjects(projs)
 
 	var certs []Certificate
 	for _, cert := range pt.Certificados {
@@ -271,8 +276,9 @@ func buildPT(c Career, localProfileImage string) PageData {
 		Experiences:      exps,
 		SkillCategories:  cats,
 		SkillGroups:      groups,
-		PersonalProjects: personal,
-		AcademicProjects: academic,
+		FeaturedProjects: featured,
+		OtherProjects:    others,
+		OlderProjects:    older,
 		Certificates:     certs,
 	}
 }
@@ -320,21 +326,27 @@ func levelPercent(level string) int {
 	}
 }
 
-// splitProjects separates personal from academic work, keeping the date order.
-// Personal projects with public code come first, then those with only a site,
-// then private ones.
-func splitProjects(all []Project) (personal, academic []Project) {
+// projectsVisible is how many non-featured projects show before the rest is
+// collapsed, so the page keeps its length as projects are added.
+const projectsVisible = 4
+
+// splitProjects separates featured projects from the compact list, keeping the
+// date order. Among the featured, the ones with public code come first.
+func splitProjects(all []Project) (featured, others, older []Project) {
 	for _, p := range all {
-		if p.Academic {
-			academic = append(academic, p)
+		if p.Featured {
+			featured = append(featured, p)
 		} else {
-			personal = append(personal, p)
+			others = append(others, p)
 		}
 	}
-	sort.SliceStable(personal, func(i, j int) bool {
-		return personal[i].openness() > personal[j].openness()
+	sort.SliceStable(featured, func(i, j int) bool {
+		return featured[i].HasCode() && !featured[j].HasCode()
 	})
-	return personal, academic
+	if len(others) > projectsVisible {
+		others, older = others[:projectsVisible], others[projectsVisible:]
+	}
+	return featured, others, older
 }
 
 // HasCode reports whether the project's URL is its source code.
@@ -342,15 +354,10 @@ func (p Project) HasCode() bool {
 	return strings.HasPrefix(p.URL, "https://github.com/")
 }
 
-func (p Project) openness() int {
-	switch {
-	case p.HasCode():
-		return 2
-	case p.URL != "":
-		return 1
-	default:
-		return 0
-	}
+// Year is the year the project started.
+func (p Project) Year() string {
+	year, _, _ := strings.Cut(p.StartDate, "-")
+	return year
 }
 
 func formatPeriod(start, end, lang string) string {
