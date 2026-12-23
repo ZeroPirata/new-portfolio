@@ -6,8 +6,23 @@
   const statusEl = document.getElementById('packet-status');
   const restore = document.getElementById('packet-restore');
 
-  const original = [...'temp=23.4;bat=87'].map(c => c.charCodeAt(0));
-  const received = [...original];
+  const next = document.getElementById('packet-next');
+
+  const between = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+  const oneDecimal = (min, max) => (between(min * 10, max * 10) / 10).toFixed(1);
+  const pick = list => list[between(0, list.length - 1)];
+
+  // Every message has exactly 16 bytes, to fit the grid
+  const messages = [
+    () => `temp=${oneDecimal(10, 39)};bat=${between(10, 99)}`,
+    () => `volt=${oneDecimal(210, 230)};hz=60`,
+    () => `wind=${oneDecimal(10, 60)};dir=${pick(['NE', 'NW', 'SE', 'SW'])}`,
+    () => `rain=${oneDecimal(10, 80)};bat=${between(10, 99)}`,
+    () => `soil=${between(10, 90)};hum=${oneDecimal(30, 95)}`,
+    () => `hp=${between(10, 99)};mana=${between(1, 9)};lv${between(1, 9)}`,
+  ];
+
+  let message, original, received, sent;
 
   // CRC-16/MODBUS: reflected polynomial 0xA001, initial value 0xFFFF
   const crc16 = bytes => bytes.reduce((crc, byte) => {
@@ -18,7 +33,6 @@
 
   const hex = (n, size) => n.toString(16).toUpperCase().padStart(size, '0');
   const printable = n => (n > 32 && n < 127 ? String.fromCharCode(n) : '?');
-  const sent = crc16(original);
 
   const cell = (tag, top, bottom) => {
     const el = document.createElement(tag);
@@ -30,7 +44,7 @@
     return el;
   };
 
-  const buttons = original.map((byte, i) => {
+  const buttons = Array.from({ length: 16 }, (_, i) => {
     const btn = cell('button', '', '');
     btn.type = 'button';
     btn.addEventListener('click', () => {
@@ -41,7 +55,17 @@
   });
 
   // Modbus sends the low byte first
-  const crcCells = [sent & 0xFF, sent >> 8].map(b => cell('div', hex(b, 2), 'CRC'));
+  const crcCells = [cell('div', '', 'CRC'), cell('div', '', 'CRC')];
+
+  function receive() {
+    message = pick(messages.filter(m => m !== message)); // never the same kind twice in a row
+    original = [...message()].map(c => c.charCodeAt(0));
+    received = [...original];
+    sent = crc16(original);
+    crcCells[0].firstChild.textContent = hex(sent & 0xFF, 2);
+    crcCells[1].firstChild.textContent = hex(sent >> 8, 2);
+    render();
+  }
 
   function render() {
     buttons.forEach((btn, i) => {
@@ -66,8 +90,10 @@
     buttons[0].focus();
   });
 
+  next.addEventListener('click', receive);
+
   bytesEl.append(...buttons, ...crcCells);
-  render();
+  receive();
   box.hidden = false;
 }
 

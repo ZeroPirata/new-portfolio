@@ -65,6 +65,7 @@ type Project struct {
 	StartDate   string // ISO — used for sorting only
 	Academic    bool
 	Featured    bool
+	Site        string // running app, when URL is the source code
 	Icon        string // SVG path on an 8x8 grid
 }
 
@@ -148,6 +149,7 @@ func buildEN(c Career, localProfileImage string) PageData {
 			StartDate:   p.StartDate,
 			Academic:    p.Academic,
 			Featured:    p.Featured,
+			Site:        p.Site,
 			Icon:        spritePath(p.Sprite, p.Name),
 		})
 	}
@@ -248,6 +250,7 @@ func buildPT(c Career, localProfileImage string) PageData {
 			StartDate:   p.DataInicio,
 			Academic:    p.Academico,
 			Featured:    p.Destaque,
+			Site:        p.Site,
 			Icon:        spritePath(p.Sprite, p.Nome),
 		})
 	}

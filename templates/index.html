@@ -21,7 +21,6 @@
     <nav class="nav wrap">
       <a href="#experience">{{.T.Experience}}</a>
       <a href="#projects">{{.T.Projects}}</a>
-      <a href="#contact">{{.T.Contact}}</a>
       <a class="nav-lang" href="{{safeURL .OtherLangURL}}">{{.OtherLangLabel}}</a>
     </nav>
 
@@ -31,6 +30,12 @@
       <div class="intro-text">
         <p class="role">{{.T.Role}}</p>
         <p class="about">{{.About}}</p>
+        <ul class="reach">
+          <li><a href="mailto:{{.Email}}">{{.Email}}</a></li>
+          {{if .Phone}}<li>{{.Phone}}</li>{{end}}
+          <li><a href="{{safeURL .LinkedIn}}">LinkedIn</a></li>
+          <li><a href="{{safeURL .GitHub}}">GitHub</a></li>
+        </ul>
       </div>
     </div>
 
@@ -41,6 +46,7 @@
       <div class="packet-bytes" id="packet-bytes"></div>
       <div class="packet-result">
         <p id="packet-status" role="status"></p>
+        <button type="button" id="packet-next">{{.T.PacketNext}}</button>
         <button type="button" id="packet-restore" hidden>{{.T.PacketRestore}}</button>
       </div>
     </section>
@@ -77,7 +83,7 @@
             <h3>{{.Name}}</h3>
             <p>{{.Description}}</p>
             <p class="quiet">{{join .Tags ", "}}</p>
-            {{if .URL}}<p><a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
+            {{if .URL}}<p class="links">{{if .Site}}<a href="{{safeURL .Site}}">{{$.T.Site}}</a>{{end}}<a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
           </article>
           {{end}}
         </div>
@@ -101,7 +107,7 @@
               <h4>{{.Name}}</h4>
               <p>{{.Description}}</p>
               <p class="quiet">{{if .Academic}}{{$.T.College}}, {{end}}{{.Year}}. {{join .Tags ", "}}</p>
-              {{if .URL}}<p><a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
+              {{if .URL}}<p class="links">{{if .Site}}<a href="{{safeURL .Site}}">{{$.T.Site}}</a>{{end}}<a href="{{safeURL .URL}}">{{if .HasCode}}{{$.T.Code}}{{else}}{{$.T.Site}}{{end}}</a></p>{{end}}
             </article>
             {{end}}
           </div>

@@ -22,6 +22,7 @@ type Text struct {
 	PacketOK      string
 	PacketBad     string // {sent} and {got} are replaced in app.js
 	PacketRestore string
+	PacketNext    string
 	PacketByte    string
 }
 
@@ -46,6 +47,7 @@ var texts = map[string]Text{
 		PacketOK:      "CRC-16 matches. Packet accepted.",
 		PacketBad:     "The packet says {sent}, the math says {got}. Packet dropped.",
 		PacketRestore: "Restore packet",
+		PacketNext:    "Receive another",
 		PacketByte:    "Byte",
 	},
 	"pt": {
@@ -68,6 +70,7 @@ var texts = map[string]Text{
 		PacketOK:      "O CRC-16 confere. Pacote aceito.",
 		PacketBad:     "O pacote diz {sent}, a conta dá {got}. Pacote descartado.",
 		PacketRestore: "Restaurar pacote",
+		PacketNext:    "Receber outro",
 		PacketByte:    "Byte",
 	},
 }
