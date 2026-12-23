@@ -108,6 +108,15 @@
     ],
     "projetos": [
       {
+        "nome": "Codebreaker",
+        "descricao": "Treino diário de programação: a IA cria um desafio por dia, e o código enviado é executado e testado de verdade. Acesso só por convite.",
+        "url": "",
+        "tags": ["Go", "PostgreSQL", "Docker"],
+        "data_inicio": "2026-11-27",
+        "data_fim": "",
+        "academico": false
+      },
+      {
         "nome": "Caderneta",
         "descricao": "Meu sistema de finanças pessoais e investimentos, feito em Go. É de uso particular, sem acesso público.",
         "url": "",
@@ -413,6 +422,15 @@
       {"category": "Other", "name": "TOTVS Protheus", "level": "intermediate", "tags": ["protheus", "totvs", "advpl", "erp", "legacy"]}
     ],
     "projects": [
+      {
+        "name": "Codebreaker",
+        "description": "Daily programming practice: AI writes one challenge a day, and submitted code is actually run and tested. Invite only.",
+        "url": "",
+        "tags": ["Go", "PostgreSQL", "Docker"],
+        "start_date": "2026-11-27",
+        "end_date": "",
+        "academic": false
+      },
       {
         "name": "Caderneta",
         "description": "My personal finance and investment system, built in Go. Private use, with no public access.",

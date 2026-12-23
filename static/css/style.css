@@ -110,10 +110,10 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 .projects { background: var(--ink); color: var(--white); }
 .projects .quiet { color: #bdbab1; }
 .projects :focus-visible { outline-color: var(--yellow); }
-.own { display: grid; grid-template-columns: 2.2fr 1fr; gap: 3rem var(--gap); margin-top: 2.5rem; }
+.own { display: grid; align-items: start; grid-template-columns: 2.2fr 1fr; gap: 3rem var(--gap); margin-top: 2.5rem; }
 .own article > * + * { margin-top: .9rem; }
 .own h3 { font-size: 2.5rem; }
-.own article:first-child { font-size: 1.3rem; line-height: 1.5; }
+.own article:first-child { font-size: 1.3rem; line-height: 1.5; grid-row: span 2; }
 .own article:first-child h3 { font-size: clamp(4rem, 10vw, 7.5rem); font-weight: 900; line-height: .85; color: var(--yellow); }
 
 .college { display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem var(--gap); }
@@ -146,6 +146,7 @@ h1 { font-size: clamp(4rem, 12.2vw, 10.5rem); font-weight: 900; line-height: .8;
 @media (max-width: 46rem) {
   .nav { gap: 0 1rem; font-size: 1rem; }
   .job, .own, .college, .facts, .college ul { grid-template-columns: 1fr; }
+  .own article:first-child { grid-row: auto; }
   .intro { grid-template-columns: 1fr; }
   h1 { font-size: clamp(3.9rem, 22vw, 9rem); }
   .photo { grid-column: 1; grid-row: auto; width: min(60%, 15rem); }
