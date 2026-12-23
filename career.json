@@ -103,7 +103,7 @@
       {"categoria": "Infraestrutura", "nome": "Keycloak", "nivel": "advanced", "tags": ["keycloak", "iam", "auth", "security"]},
       {"categoria": "Infraestrutura", "nome": "CI/CD", "nivel": "intermediate", "tags": ["cicd", "devops", "automation"]},
       {"categoria": "Outros", "nome": "Pytest", "nivel": "advanced", "tags": ["pytest", "testing", "python"]},
-      {"categoria": "Outros", "nome": "Inglês", "nivel": "advanced", "tags": ["ingles", "english", "idioma"]},
+      {"categoria": "Outros", "nome": "Inglês (avançado)", "nivel": "advanced", "tags": ["ingles", "english", "idioma"]},
       {"categoria": "Outros", "nome": "TOTVS Protheus", "nivel": "intermediate", "tags": ["protheus", "totvs", "advpl", "erp", "legado"]}
     ],
     "projetos": [
@@ -111,7 +111,7 @@
         "nome": "Caderneta",
         "descricao": "Meu sistema de finanças pessoais e investimentos, feito em Go. É de uso particular, sem acesso público.",
         "url": "",
-        "tags": ["go", "postgresql", "redis"],
+        "tags": ["Go", "PostgreSQL", "Redis"],
         "data_inicio": "2026-11-01",
         "data_fim": "",
         "academico": false
@@ -120,7 +120,7 @@
         "nome": "JobPipeline",
         "descricao": "Lê o link de uma vaga, compara com o perfil do usuário e gera um currículo em PDF adaptado a ela. A IA só escreve o texto: empresa, cargo e datas vêm do banco, então ela não consegue inventar experiência. Também mantém um catálogo de vagas de tecnologia de fontes públicas, em que indexar na gravação baixou a listagem de 9 mil vagas de até 1,8 s para menos de 100 ms.",
         "url": "https://github.com/ZeroPirata/jubilant-fishstick",
-        "tags": ["go", "postgresql", "redis", "sse", "prometheus", "docker", "llm"],
+        "tags": ["Go", "PostgreSQL", "Redis", "SSE", "Prometheus", "Docker", "LLM"],
         "data_inicio": "2026-04-01",
         "data_fim": "",
         "academico": false
@@ -129,7 +129,7 @@
         "nome": "DataBoost (Dom Rock)",
         "descricao": "Dashboards para explorar avaliações de produtos, com os textos processados por técnicas de linguagem natural.",
         "url": "https://github.com/TheAchieversDSM/API-2024.1",
-        "tags": ["python", "typescript", "nlp"],
+        "tags": ["Python", "TypeScript", "NLP"],
         "data_inicio": "2024-03-01",
         "data_fim": "2024-06-30",
         "academico": true
@@ -138,7 +138,7 @@
         "nome": "Gerenciador de tarefas (Oracle)",
         "descricao": "App mobile de tarefas com priorização e painéis de resultado.",
         "url": "https://github.com/TheAchieversDSM/API-2023.2",
-        "tags": ["react-native", "typescript", "firebase"],
+        "tags": ["React Native", "TypeScript", "Firebase"],
         "data_inicio": "2023-07-01",
         "data_fim": "2023-11-30",
         "academico": true
@@ -147,7 +147,7 @@
         "nome": "Estações meteorológicas (Tecsus)",
         "descricao": "Aplicação web para estações meteorológicas de baixo custo: um ESP32 coleta os dados e o sistema mostra painéis e dispara alertas.",
         "url": "https://github.com/TheAchieversDSM/API-2023.1",
-        "tags": ["typescript", "node.js", "react", "esp32", "aws", "docker"],
+        "tags": ["TypeScript", "Node.js", "React", "ESP32", "AWS", "Docker"],
         "data_inicio": "2023-03-01",
         "data_fim": "2023-06-30",
         "academico": true
@@ -156,7 +156,7 @@
         "nome": "Cross-selling (UOL)",
         "descricao": "E-commerce que sugere produtos relacionados durante a navegação.",
         "url": "https://github.com/Group-NoName/NoName-Uol",
-        "tags": ["typescript", "java", "react", "mongodb"],
+        "tags": ["TypeScript", "Java", "React", "MongoDB"],
         "data_inicio": "2022-07-01",
         "data_fim": "2022-11-30",
         "academico": true
@@ -165,7 +165,7 @@
         "nome": "Gestão de RH (Ionic Health)",
         "descricao": "Sistema web de colaboradores, cargos e salários, com onboarding automatizado.",
         "url": "https://github.com/excalibur-coders/IONICRH",
-        "tags": ["typescript", "node.js", "react", "mysql", "aws"],
+        "tags": ["TypeScript", "Node.js", "React", "MySQL", "AWS"],
         "data_inicio": "2022-01-01",
         "data_fim": "2022-06-30",
         "academico": true
@@ -409,7 +409,7 @@
       {"category": "Infrastructure", "name": "Keycloak", "level": "advanced", "tags": ["keycloak", "iam", "auth", "security"]},
       {"category": "Infrastructure", "name": "CI/CD", "level": "intermediate", "tags": ["cicd", "devops", "automation"]},
       {"category": "Other", "name": "Pytest", "level": "advanced", "tags": ["pytest", "testing", "python"]},
-      {"category": "Other", "name": "English", "level": "advanced", "tags": ["ingles", "english", "language"]},
+      {"category": "Other", "name": "English (advanced)", "level": "advanced", "tags": ["ingles", "english", "language"]},
       {"category": "Other", "name": "TOTVS Protheus", "level": "intermediate", "tags": ["protheus", "totvs", "advpl", "erp", "legacy"]}
     ],
     "projects": [
@@ -417,7 +417,7 @@
         "name": "Caderneta",
         "description": "My personal finance and investment system, built in Go. Private use, with no public access.",
         "url": "",
-        "tags": ["go", "postgresql", "redis"],
+        "tags": ["Go", "PostgreSQL", "Redis"],
         "start_date": "2026-11-01",
         "end_date": "",
         "academic": false
@@ -426,7 +426,7 @@
         "name": "JobPipeline",
         "description": "Reads a job posting link, compares it with the user's profile and generates a tailored PDF résumé. The AI only writes the prose: company, role and dates come from the database, so it can't make up experience. It also keeps a catalog of tech jobs from public sources, where indexing on write cut listing 9,000 jobs from up to 1.8 s to under 100 ms.",
         "url": "https://github.com/ZeroPirata/jubilant-fishstick",
-        "tags": ["go", "postgresql", "redis", "sse", "prometheus", "docker", "llm"],
+        "tags": ["Go", "PostgreSQL", "Redis", "SSE", "Prometheus", "Docker", "LLM"],
         "start_date": "2026-04-01",
         "end_date": "",
         "academic": false
@@ -435,7 +435,7 @@
         "name": "DataBoost (Dom Rock)",
         "description": "Dashboards for exploring product reviews, with the text processed using NLP techniques.",
         "url": "https://github.com/TheAchieversDSM/API-2024.1",
-        "tags": ["python", "typescript", "nlp"],
+        "tags": ["Python", "TypeScript", "NLP"],
         "start_date": "2024-03-01",
         "end_date": "2024-06-30",
         "academic": true
@@ -444,7 +444,7 @@
         "name": "Task manager (Oracle)",
         "description": "Mobile task app with prioritization and results dashboards.",
         "url": "https://github.com/TheAchieversDSM/API-2023.2",
-        "tags": ["react-native", "typescript", "firebase"],
+        "tags": ["React Native", "TypeScript", "Firebase"],
         "start_date": "2023-07-01",
         "end_date": "2023-11-30",
         "academic": true
@@ -453,7 +453,7 @@
         "name": "Weather stations (Tecsus)",
         "description": "Web app for low-cost weather stations: an ESP32 collects the data, and the system shows dashboards and sends alerts.",
         "url": "https://github.com/TheAchieversDSM/API-2023.1",
-        "tags": ["typescript", "node.js", "react", "esp32", "aws", "docker"],
+        "tags": ["TypeScript", "Node.js", "React", "ESP32", "AWS", "Docker"],
         "start_date": "2023-03-01",
         "end_date": "2023-06-30",
         "academic": true
@@ -462,7 +462,7 @@
         "name": "Cross-selling (UOL)",
         "description": "E-commerce site that suggests related products while you browse.",
         "url": "https://github.com/Group-NoName/NoName-Uol",
-        "tags": ["typescript", "java", "react", "mongodb"],
+        "tags": ["TypeScript", "Java", "React", "MongoDB"],
         "start_date": "2022-07-01",
         "end_date": "2022-11-30",
         "academic": true
@@ -471,7 +471,7 @@
         "name": "HR management (Ionic Health)",
         "description": "Web system for employees, roles and salaries, with automated onboarding.",
         "url": "https://github.com/excalibur-coders/IONICRH",
-        "tags": ["typescript", "node.js", "react", "mysql", "aws"],
+        "tags": ["TypeScript", "Node.js", "React", "MySQL", "AWS"],
         "start_date": "2022-01-01",
         "end_date": "2022-06-30",
         "academic": true

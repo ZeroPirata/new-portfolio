@@ -1,6 +1,7 @@
 package main
 
 import (
+	"crypto/sha256"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -9,6 +10,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -23,8 +25,8 @@ const (
 
 	// Shared by the Go server and the static build's _headers file.
 	contentSecurityPolicy = "default-src 'self'; " +
-		"style-src 'self' https://fonts.googleapis.com; " +
-		"font-src https://fonts.gstatic.com; " +
+		"style-src 'self'; " +
+		"font-src 'self'; " +
 		"img-src 'self' https://media.licdn.com; " +
 		"script-src 'self'"
 )
@@ -150,15 +152,18 @@ func securityHeaders(next http.Handler) http.Handler {
 
 func templateFuncs() template.FuncMap {
 	return template.FuncMap{
-		"safeURL":  func(s string) template.URL { return template.URL(s) },
-		"skillBar": func(percent int) string { return fmt.Sprintf("%d%%", percent) },
-		// tagStr joins a tag slice into a lowercase space-separated string for data-tags attributes
-		"tagStr": func(tags []string) string {
-			lowered := make([]string, len(tags))
-			for i, t := range tags {
-				lowered[i] = strings.ToLower(t)
-			}
-			return strings.Join(lowered, " ")
-		},
+		"safeURL": func(s string) template.URL { return template.URL(s) },
+		"asset":   assetURL,
+		"join":    strings.Join,
 	}
+}
+
+// assetURL adds a content hash to a static file's URL, so a new deploy is not
+// served with the CSS or JS the browser cached from the previous one.
+func assetURL(path string) (string, error) {
+	raw, err := os.ReadFile(filepath.Join(staticDir, path))
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("/static/%s?v=%x", path, sha256.Sum256(raw))[:len("/static/"+path+"?v=")+10], nil
 }
