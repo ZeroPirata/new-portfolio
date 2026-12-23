@@ -57,6 +57,7 @@ type Skill struct {
 }
 
 type Project struct {
+	Partner     string // company it was made for, if any
 	Name        string
 	Description string
 	URL         string
@@ -151,6 +152,7 @@ func buildEN(c Career, localProfileImage string) PageData {
 			Featured:    p.Featured,
 			Site:        p.Site,
 			Icon:        spritePath(p.Sprite, p.Name),
+			Partner:     p.Partner,
 		})
 	}
 
@@ -252,6 +254,7 @@ func buildPT(c Career, localProfileImage string) PageData {
 			Featured:    p.Destaque,
 			Site:        p.Site,
 			Icon:        spritePath(p.Sprite, p.Nome),
+			Partner:     p.Parceiro,
 		})
 	}
 

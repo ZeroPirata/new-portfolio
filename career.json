@@ -139,7 +139,8 @@
         "academico": false
       },
       {
-        "nome": "DataBoost (Dom Rock)",
+        "nome": "DataBoost",
+        "parceiro": "Dom Rock",
         "sprite": "03031B1B1BDBDBDB",
         "descricao": "Dashboards para explorar avaliações de produtos, com os textos processados por técnicas de linguagem natural.",
         "url": "https://github.com/TheAchieversDSM/API-2024.1",
@@ -149,7 +150,8 @@
         "academico": true
       },
       {
-        "nome": "Gerenciador de tarefas (Oracle)",
+        "nome": "Gerenciador de tarefas",
+        "parceiro": "Oracle",
         "sprite": "FF818387CDF9B1FF",
         "descricao": "App mobile de tarefas com priorização e painéis de resultado.",
         "url": "https://github.com/TheAchieversDSM/API-2023.2",
@@ -159,7 +161,8 @@
         "academico": true
       },
       {
-        "nome": "Estações meteorológicas (Tecsus)",
+        "nome": "Estações meteorológicas",
+        "parceiro": "Tecsus",
         "sprite": "99423CBDBD3C4299",
         "descricao": "Aplicação web para estações meteorológicas de baixo custo: um ESP32 coleta os dados e o sistema mostra painéis e dispara alertas.",
         "url": "https://github.com/TheAchieversDSM/API-2023.1",
@@ -169,7 +172,8 @@
         "academico": true
       },
       {
-        "nome": "Cross-selling (UOL)",
+        "nome": "Cross-selling",
+        "parceiro": "UOL",
         "sprite": "C07F557F7E407F22",
         "descricao": "E-commerce que sugere produtos relacionados durante a navegação.",
         "url": "https://github.com/Group-NoName/NoName-Uol",
@@ -179,7 +183,8 @@
         "academico": true
       },
       {
-        "nome": "Gestão de RH (Ionic Health)",
+        "nome": "Gestão de RH",
+        "parceiro": "Ionic Health",
         "sprite": "3C3C3C187EFFFFDB",
         "descricao": "Sistema web de colaboradores, cargos e salários, com onboarding automatizado.",
         "url": "https://github.com/excalibur-coders/IONICRH",
@@ -463,7 +468,8 @@
         "academic": false
       },
       {
-        "name": "DataBoost (Dom Rock)",
+        "name": "DataBoost",
+        "partner": "Dom Rock",
         "sprite": "03031B1B1BDBDBDB",
         "description": "Dashboards for exploring product reviews, with the text processed using NLP techniques.",
         "url": "https://github.com/TheAchieversDSM/API-2024.1",
@@ -473,7 +479,8 @@
         "academic": true
       },
       {
-        "name": "Task manager (Oracle)",
+        "name": "Task manager",
+        "partner": "Oracle",
         "sprite": "FF818387CDF9B1FF",
         "description": "Mobile task app with prioritization and results dashboards.",
         "url": "https://github.com/TheAchieversDSM/API-2023.2",
@@ -483,7 +490,8 @@
         "academic": true
       },
       {
-        "name": "Weather stations (Tecsus)",
+        "name": "Weather stations",
+        "partner": "Tecsus",
         "sprite": "99423CBDBD3C4299",
         "description": "Web app for low-cost weather stations: an ESP32 collects the data, and the system shows dashboards and sends alerts.",
         "url": "https://github.com/TheAchieversDSM/API-2023.1",
@@ -493,7 +501,8 @@
         "academic": true
       },
       {
-        "name": "Cross-selling (UOL)",
+        "name": "Cross-selling",
+        "partner": "UOL",
         "sprite": "C07F557F7E407F22",
         "description": "E-commerce site that suggests related products while you browse.",
         "url": "https://github.com/Group-NoName/NoName-Uol",
@@ -503,7 +512,8 @@
         "academic": true
       },
       {
-        "name": "HR management (Ionic Health)",
+        "name": "HR management",
+        "partner": "Ionic Health",
         "sprite": "3C3C3C187EFFFFDB",
         "description": "Web system for employees, roles and salaries, with automated onboarding.",
         "url": "https://github.com/excalibur-coders/IONICRH",
