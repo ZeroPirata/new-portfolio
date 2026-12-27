@@ -129,6 +129,16 @@
         "academico": false
       },
       {
+        "nome": "Damokles",
+        "sprite": "03070E5C38304880",
+        "descricao": "Leva o cliente do League of Legends para o celular: fila, seleção de campeões, runas, feitiços e build. Roda no meu PC.",
+        "url": "",
+        "tags": ["Go"],
+        "data_inicio": "2026-11-07",
+        "data_fim": "",
+        "academico": false
+      },
+      {
         "nome": "JobPipeline",
         "destaque": true,
         "descricao": "Lê o link de uma vaga e gera um currículo em PDF adaptado a ela. A IA só escreve o texto: empresa, cargo e datas vêm do banco. O catálogo próprio lista 9 mil vagas em menos de 100 ms.",
@@ -137,6 +147,46 @@
         "tags": ["Go", "PostgreSQL", "Redis", "SSE", "Prometheus", "Docker", "LLM"],
         "data_inicio": "2026-04-01",
         "data_fim": "",
+        "academico": false
+      },
+      {
+        "nome": "Mod de Minecraft",
+        "sprite": "3C0E0F1B3360C080",
+        "descricao": "Chefes com habilidades próprias, lua de sangue e dificuldade ajustável para um servidor de Minecraft, em scripts KubeJS.",
+        "url": "https://github.com/ZeroPirata/msmp-server-side-script",
+        "tags": ["TypeScript", "JavaScript", "KubeJS"],
+        "data_inicio": "2025-12-09",
+        "data_fim": "2026-01-18",
+        "academico": false
+      },
+      {
+        "nome": "Gestão de pedidos",
+        "sprite": "FF9999FF818181FF",
+        "descricao": "O pedido entra em uma fila, um worker processa e a tela mostra o novo status em tempo real.",
+        "url": "",
+        "tags": ["C#", ".NET 9", "RabbitMQ", "SignalR", "PostgreSQL", "React"],
+        "data_inicio": "2025-09-21",
+        "data_fim": "2025-09-22",
+        "academico": false
+      },
+      {
+        "nome": "API de transações",
+        "sprite": "0406FF0000FF6020",
+        "descricao": "Serviço gRPC que recebe transações e calcula estatísticas por período, com métricas próprias e testes nos cálculos.",
+        "url": "",
+        "tags": ["Go", "gRPC", "Docker", "Nginx"],
+        "data_inicio": "2025-05-08",
+        "data_fim": "2025-05-10",
+        "academico": false
+      },
+      {
+        "nome": "RamenGo",
+        "sprite": "24482400FF7E7E3C",
+        "descricao": "API para montar um pedido de ramen, escolhendo o caldo e a proteína.",
+        "url": "",
+        "tags": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+        "data_inicio": "2024-06-15",
+        "data_fim": "2024-06-15",
         "academico": false
       },
       {
@@ -171,6 +221,16 @@
         "data_inicio": "2023-03-01",
         "data_fim": "2023-06-30",
         "academico": true
+      },
+      {
+        "nome": "Rede social",
+        "sprite": "7E424242427E667E",
+        "descricao": "App com publicações, grupos e chat entre amigos, feito em React Native com Firebase.",
+        "url": "",
+        "tags": ["TypeScript", "React Native", "Firebase"],
+        "data_inicio": "2023-02-05",
+        "data_fim": "2023-09-06",
+        "academico": false
       },
       {
         "nome": "Cross-selling",
@@ -452,6 +512,16 @@
         "academic": false
       },
       {
+        "name": "Damokles",
+        "sprite": "03070E5C38304880",
+        "description": "Brings the League of Legends client to my phone: queue, champion select, runes, spells and builds. It runs on my PC.",
+        "url": "",
+        "tags": ["Go"],
+        "start_date": "2026-11-07",
+        "end_date": "",
+        "academic": false
+      },
+      {
         "name": "JobPipeline",
         "featured": true,
         "description": "Reads a job posting link and generates a PDF résumé tailored to it. The AI only writes the prose: company, role and dates come from the database. Its own catalog lists 9,000 jobs in under 100 ms.",
@@ -460,6 +530,46 @@
         "tags": ["Go", "PostgreSQL", "Redis", "SSE", "Prometheus", "Docker", "LLM"],
         "start_date": "2026-04-01",
         "end_date": "",
+        "academic": false
+      },
+      {
+        "name": "Minecraft mod",
+        "sprite": "3C0E0F1B3360C080",
+        "description": "Bosses with their own abilities, blood moons and adjustable difficulty for a Minecraft server, written as KubeJS scripts.",
+        "url": "https://github.com/ZeroPirata/msmp-server-side-script",
+        "tags": ["TypeScript", "JavaScript", "KubeJS"],
+        "start_date": "2025-12-09",
+        "end_date": "2026-01-18",
+        "academic": false
+      },
+      {
+        "name": "Order management",
+        "sprite": "FF9999FF818181FF",
+        "description": "Each order goes into a queue, a worker processes it and the screen shows the new status in real time.",
+        "url": "",
+        "tags": ["C#", ".NET 9", "RabbitMQ", "SignalR", "PostgreSQL", "React"],
+        "start_date": "2025-09-21",
+        "end_date": "2025-09-22",
+        "academic": false
+      },
+      {
+        "name": "Transactions API",
+        "sprite": "0406FF0000FF6020",
+        "description": "gRPC service that takes in transactions and computes statistics over a time window, with its own metrics and tested calculations.",
+        "url": "",
+        "tags": ["Go", "gRPC", "Docker", "Nginx"],
+        "start_date": "2025-05-08",
+        "end_date": "2025-05-10",
+        "academic": false
+      },
+      {
+        "name": "RamenGo",
+        "sprite": "24482400FF7E7E3C",
+        "description": "API for building a ramen order by choosing the broth and the protein.",
+        "url": "",
+        "tags": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+        "start_date": "2024-06-15",
+        "end_date": "2024-06-15",
         "academic": false
       },
       {
@@ -494,6 +604,16 @@
         "start_date": "2023-03-01",
         "end_date": "2023-06-30",
         "academic": true
+      },
+      {
+        "name": "Social network",
+        "sprite": "7E424242427E667E",
+        "description": "App with posts, groups and chat between friends, built with React Native and Firebase.",
+        "url": "",
+        "tags": ["TypeScript", "React Native", "Firebase"],
+        "start_date": "2023-02-05",
+        "end_date": "2023-09-06",
+        "academic": false
       },
       {
         "name": "Cross-selling",
