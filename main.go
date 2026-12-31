@@ -29,6 +29,9 @@ const (
 		"font-src 'self'; " +
 		"img-src 'self' https://media.licdn.com; " +
 		"script-src 'self'"
+
+	// Um ano de HTTPS obrigatório neste domínio (sem os subdomínios).
+	strictTransportSecurity = "max-age=31536000"
 )
 
 func listenAddr() string {
@@ -144,6 +147,7 @@ func securityHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("X-Frame-Options", "DENY")
+		w.Header().Set("Strict-Transport-Security", strictTransportSecurity)
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
 		w.Header().Set("Content-Security-Policy", contentSecurityPolicy)
 		next.ServeHTTP(w, r)

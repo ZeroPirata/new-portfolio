@@ -47,6 +47,7 @@ func headersFile() string {
 	return "/*\n" +
 		"  X-Content-Type-Options: nosniff\n" +
 		"  X-Frame-Options: DENY\n" +
+		"  Strict-Transport-Security: " + strictTransportSecurity + "\n" +
 		"  Referrer-Policy: strict-origin-when-cross-origin\n" +
 		"  Content-Security-Policy: " + contentSecurityPolicy + "\n" +
 		"/static/*\n" +
